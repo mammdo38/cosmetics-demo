@@ -1,4 +1,25 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /p/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /p/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /p/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /p/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /p/
+
 User-agent: *
 Allow: /
+Disallow: /p/
 
 Sitemap: https://scailstudio.ir/sitemap.xml
