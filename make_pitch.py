@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Scale Studio - Client Pitch Page Generator
+Scail Studio - Client Pitch Page Generator
 Creates a personalized presentation landing file in /p/<slug>.html with custom Open Graph
 meta tags so WhatsApp, Telegram, and social networks display the client's name and luxury image in the link preview.
 
@@ -82,7 +82,7 @@ def generate_pitch(client_name, demo_type='perfume', custom_slug=None):
   <!-- Open Graph / WhatsApp / Telegram Preview -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fa_IR">
-  <meta property="og:site_name" content="Scale Studio | استودیو اسکیل">
+  <meta property="og:site_name" content="Scail Studio | استودیو اسکیل">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
   <meta property="og:image" content="{image_url}">

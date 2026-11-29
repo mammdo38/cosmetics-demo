@@ -1,5 +1,5 @@
 /**
- * Scale Studio - Dynamic Brand Personalizer
+ * Scail Studio - Dynamic Brand Personalizer
  * Detects URL query parameters (?for=..., ?name=..., ?brand=..., ?client=..., ?to=...)
  * Dynamically changes the ACTUAL website brand name, logo text, logo initial mark,
  * page title, and footer directly on the page without ANY extra banners or clutter.
@@ -65,7 +65,7 @@
 
     const footerCopy = document.getElementById('footerCopy');
     if (footerCopy) {
-      footerCopy.textContent = `© ۱۴۰۳ تمامی حقوق این وب‌سایت برای «${clientName}» محفوظ است. طراحی و توسعه اختصاصی.`;
+      footerCopy.textContent = `© ۱۴۰۵ تمامی حقوق این وب‌سایت برای «${clientName}» محفوظ است. طراحی و توسعه اختصاصی.`;
     }
 
     // ۶. تنظیمات اختصاصی دموی املاک (Real Estate / Badiz)

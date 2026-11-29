@@ -4,195 +4,457 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, follow">
-  <meta name="description" content="پیش‌نمایش شوروم آنلاین خودرو و دیتیلینگ VIP طراحی شده توسط استودیو اسکیل.">
-  <title>دموی خودرو و دیتیلینگ VIP | Scale Studio</title>
+  <title>تعمیرگاه تخصصی خودروهای چینی و وارداتی رادین موتور | دموی Scail Studio</title>
+  <meta name="description" content="نمونه زنده وب‌سایت تعمیرگاه تخصصی خودروهای چینی (فونیکس، تیگو، آریزو، جک، فیدلیتی) و وارداتی طراحی‌شده توسط استودیو اسکیل با فرم رزرو نوبت سرویس دوره‌ای.">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+  <link rel="preload" href="../fonts/iranyekan/iranyekanwebblack.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../fonts/iranyekan/iranyekanwebregular.woff" as="font" type="font/woff" crossorigin>
+
   <style>
     @font-face {
       font-family: 'IRANYekan';
       src: url('../fonts/iranyekan/iranyekanwebregular.woff') format('woff');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'IRANYekan';
+      src: url('../fonts/iranyekan/iranyekanwebmedium.woff') format('woff');
+      font-weight: 500; font-style: normal; font-display: swap;
     }
     @font-face {
       font-family: 'IRANYekan';
       src: url('../fonts/iranyekan/iranyekanwebbold.woff') format('woff');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'IRANYekan';
+      src: url('../fonts/iranyekan/iranyekanwebblack.woff') format('woff');
+      font-weight: 900; font-style: normal; font-display: swap;
     }
 
     :root {
-      --bg-base: #09090b;
-      --bg-surface: #121215;
-      --bg-surface-elevated: #18181c;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-prominent: rgba(255, 255, 255, 0.16);
-      --sand-warm: #f4f1ea;
-      --text-white: #ffffff;
-      --text-main: #f4f4f5;
-      --text-sub: #a1a1aa;
-      --text-muted: #71717a;
+      --bg-base: #0d0f12;
+      --bg-surface: #15181e;
+      --bg-card: #1b1f27;
+      --accent-amber: #d97706;
+      --accent-amber-bright: #f59e0b;
+      --text-white: #f9fafb;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: #262b36;
+      --font-body: 'IRANYekan', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: 'IRANYekan', 'Vazirmatn', system-ui, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      direction: rtl;
-      text-align: center;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    .container {
-      max-width: 640px;
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-prominent);
-      border-radius: 24px;
-      padding: 52px 36px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-    }
-
-    .icon-wrapper {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 24px;
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-prominent);
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--sand-warm);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 16px;
-      border-radius: 9999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: rgba(244, 241, 234, 0.06);
-      color: var(--sand-warm);
-      border: 1px solid var(--border-prominent);
-      margin-bottom: 22px;
-    }
-
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      background-color: #e4e4e7;
-      border-radius: 50%;
-    }
-
-    h1 {
-      font-size: 1.85rem;
-      font-weight: 900;
-      line-height: 1.4;
-      margin-bottom: 14px;
+      background: var(--bg-base);
       color: var(--text-white);
-    }
-
-    p {
-      color: var(--text-sub);
-      font-size: 0.98rem;
+      font-family: var(--font-body);
       line-height: 1.85;
-      margin-bottom: 32px;
+      font-size: 16px;
+      overflow-x: hidden;
     }
 
-    .features-list {
+    .demo-top-notice {
+      background: #000000;
+      color: #d1d5db;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      text-align: center;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 38px;
-    }
-
-    .feature-tag {
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      color: #e4e4e7;
-    }
-
-    .btn-back {
-      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      background: var(--sand-warm);
-      color: #09090b;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .demo-top-notice a { color: #ffffff; font-weight: 700; text-decoration: underline; }
+
+    header.auto-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 15, 18, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-amber);
+      color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .brand-name { font-weight: 900; font-size: 1.02rem; display: block; line-height: 1.25; }
+    .brand-sub { font-size: 0.76rem; color: var(--text-muted); display: block; }
+
+    .nav-menu { display: none; gap: 24px; align-items: center; }
+    @media (min-width: 860px) { .nav-menu { display: flex; } }
+    .nav-menu a { text-decoration: none; color: var(--text-sub); font-size: 0.92rem; font-weight: 600; white-space: nowrap; }
+    .nav-menu a:hover { color: var(--accent-amber-bright); }
+
+    .nav-ctas { display: flex; align-items: center; gap: 10px; }
+    .btn-tel-dark {
+      display: none;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.95rem;
-      padding: 13px 32px;
-      border-radius: 12px;
-      transition: all 0.25s ease;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+    @media (min-width: 600px) { .btn-tel-dark { display: inline-flex; } }
+    .btn-book-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: var(--accent-amber);
+      color: #111111;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      white-space: nowrap;
     }
 
-    .btn-back:hover {
-      background: #ffffff;
-      transform: translateY(-2px);
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .hero-section {
+      padding: 56px 0 64px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero-section { grid-template-columns: 1.15fr 0.85fr; padding: 72px 0 76px; }
+    }
+    .eyebrow { display: block; font-size: 0.86rem; font-weight: 700; color: var(--accent-amber-bright); margin-bottom: 12px; }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 900; line-height: 1.32; margin-bottom: 18px; }
+    .hero-lead { font-size: 1.04rem; color: var(--text-sub); margin-bottom: 28px; max-width: 600px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 26px; border-radius: 12px;
+      background: var(--accent-amber); color: #111111; text-decoration: none;
+      font-weight: 900; font-size: 0.96rem; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-amber-bright); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 22px; border-radius: 12px;
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.94rem;
     }
 
-    .btn-back svg { width: 18px; height: 18px; }
-
-    footer {
-      margin-top: 32px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .diag-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 28px;
+      overflow: hidden;
     }
+    .diag-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+    .diag-tab {
+      min-height: 44px; border-radius: 10px; border: 1px solid var(--border-subtle);
+      background: var(--bg-base); color: var(--text-sub); font-family: inherit;
+      font-weight: 700; font-size: 0.86rem; cursor: pointer;
+    }
+    .diag-tab.active {
+      background: var(--accent-amber); border-color: var(--accent-amber); color: #111111;
+    }
+    .diag-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .diag-list li {
+      background: var(--bg-card); padding: 12px 14px; border-radius: 10px;
+      font-size: 0.9rem; color: var(--text-sub);
+    }
+    .diag-list strong { color: #ffffff; display: block; margin-bottom: 2px; }
+
+    .section { padding: 56px 0; border-top: 1px solid var(--border-subtle); }
+    .section-head { margin-bottom: 32px; max-width: 700px; }
+    .section-head h2 { font-size: clamp(1.45rem, 2.5vw, 1.95rem); font-weight: 900; margin-bottom: 10px; }
+    .section-head p { color: var(--text-sub); font-size: 0.98rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    @media (min-width: 780px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 780px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 26px;
+      overflow: hidden;
+    }
+    .card-kicker { font-size: 0.8rem; font-weight: 700; color: var(--accent-amber-bright); display: block; margin-bottom: 8px; }
+    .card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 10px; }
+    .card p { font-size: 0.92rem; color: var(--text-sub); }
+
+    .booking-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 560px) { .form-row { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: var(--text-sub); }
+    input, select {
+      width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border-subtle); background: var(--bg-base);
+      font-family: inherit; font-size: 0.92rem; color: #ffffff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent-amber); }
+
+    .booking-confirm {
+      display: none; margin-top: 12px; padding: 14px 16px; border-radius: 12px;
+      background: rgba(217, 119, 6, 0.14); border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a; font-size: 0.9rem; font-weight: 600;
+    }
+
+    footer.auto-footer {
+      margin-top: 40px; padding: 40px 24px;
+      background: var(--bg-surface); border-top: 1px solid var(--border-subtle);
+      text-align: center; font-size: 0.88rem; color: var(--text-muted);
+    }
+    footer.auto-footer a { color: #ffffff; font-weight: 700; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="icon-wrapper">
-      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.129-1.125V14.25M3.75 9.75h16.5m-16.5 0l2.25-4.5h12l2.25 4.5m-16.5 0v4.5m16.5-4.5v4.5" />
-      </svg>
-    </div>
-
-    <div class="badge">
-      <span class="badge-dot"></span>
-      در حال آماده‌سازی و پیاده‌سازی نهایی
-    </div>
-
-    <h1>دموی شوروم خودرو و دیتیلینگ VIP</h1>
-    <p>شوروم آنلاین خودروهای صفر و کارشناسی‌شده با فیلتر دقیق مشخصات، معرفی پکیج‌های نانوسرامیک، کاور بدنه و رزرو نوبت تست درایو و بازدید حضوری.</p>
-
-    <div class="features-list">
-      <span class="feature-tag">✦ فیلتر مشخصات و موجودی</span>
-      <span class="feature-tag">✦ پکیج‌های احیا و نانوسرامیک</span>
-      <span class="feature-tag">✦ فرم رزرو تست‌درایو آنلاین</span>
-      <span class="feature-tag">✦ استعلام مستقیم واتساپ</span>
-    </div>
-
-    <a href="/" class="btn-back">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-      </svg>
-      بازگشت به صفحه اصلی استودیو اسکیل
-    </a>
+  <div class="demo-top-notice">
+    <span>نمونه دموی زنده تعمیرگاه تخصصی خودرو — طراحی‌شده توسط Scail Studio (استودیو اسکیل)</span>
+    <a href="/">بازگشت به صفحه اصلی و تعرفه‌ها ←</a>
   </div>
 
-  <footer>
-    &copy; Scale Studio (استودیو اسکیل) | معماری وب‌سایت‌های صنفی
+  <header class="auto-nav">
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+          <span class="brand-name">تعمیرگاه تخصصی رادین موتور</span>
+          <span class="brand-sub">خودروهای چینی مونتاژی و وارداتی</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" aria-label="منوی تعمیرگاه">
+        <a href="#services">خدمات فنی</a>
+        <a href="#warranty">ضمانت و شفافیت</a>
+        <a href="#booking">رزرو سرویس دوره‌ای</a>
+      </nav>
+
+      <div class="nav-ctas">
+        <a href="tel:+989197073922" class="btn-tel-dark">۰۹۱۹۷۰۷۳۹۲۲</a>
+        <a href="#booking" class="btn-book-nav">رزرو پذیرش فوری</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero-section">
+      <div>
+        <span class="eyebrow">تخصص موتورهای توربو GDI و گیربکس‌های CVT / دوکلاچه</span>
+        <h1>تعمیرگاه تخصصی خودروهای چینی و وارداتی با فاکتور شفاف و ضمانت کتبی</h1>
+        <p class="hero-lead">نگهداری استاندارد خودروهای توربوشارژ و گیربکس اتوماتیک نیازمند دیاگ تخصصی و تجربه فنی همان برند است؛ با اعلام هزینه پیش از تعویض قطعه، ارسال عکس داغی و تحویل سر وقت.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn-primary">رزرو نوبت سرویس دوره‌ای</a>
+          <a href="tel:+989197073922" class="btn-secondary">مشاوره اضطراری با استادکار</a>
+        </div>
+      </div>
+
+      <div class="diag-card">
+        <div style="font-weight:800; font-size:1.05rem;">پوشش مدل‌ها و بررسی‌های تخصصی</div>
+        <div class="diag-tabs">
+          <button type="button" class="diag-tab active" onclick="switchAutoGroup('chinese', this)">خودروهای چینی و مونتاژی</button>
+          <button type="button" class="diag-tab" onclick="switchAutoGroup('import', this)">خودروهای وارداتی و کره‌ای</button>
+        </div>
+        <ul class="diag-list" id="autoBrandList">
+          <li>
+            <strong>فونیکس، تیگو ۷ و ۸ پرو، آریزو ۵/۶</strong>
+            سرویس کامل گیربکس CVT و دوکلاچه تر (WDCT)، تعویض صافی و روغن استاندارد کارخانه
+          </li>
+          <li>
+            <strong>فیدلیتی، دیگنیتی، جک S5 و هایما S7</strong>
+            شست‌وشوی انژکتورهای GDI، بررسی بوست توربو و تعویض کیت تسمه و زنجیر تایم
+          </li>
+          <li>
+            <strong>KMC J7 / T8، لاماری ایما و چانگان</strong>
+            دیاگ اصلی رفع ارور سنسور اکسیژن و ریتم دنده، سرویس سیستم خنک‌کننده
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-head">
+        <h2>خدمات تخصصی مجموعه</h2>
+        <p>تمامی سرویس‌ها بر اساس دفترچه سرویس خودرو و ابزار استاندارد تعمیراتی انجام می‌شوند.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-kicker">دپارتمان انتقال قدرت</span>
+          <h3>تعمیر و سرویس تخصصی گیربکس CVT، DCT و AT</h3>
+          <p>تغییر کامل روغن گیربکس با دستگاه تمام‌اتوماتیک هم‌دما، کالیبراسیون نرم‌افزاری، رفع تقه در تعویض دنده و تعمیر تخصصی زنجیر و پولی.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">موتورهای توربوشارژ</span>
+          <h3>عیب‌یابی موتورهای GDI، توربو و رفع ناک موتور</h3>
+          <p>تنظیم دقیق سوخت و هوا با دیاگ آنلاین، کربن‌زدایی استاندارد، سرویس اینترکولر و تعویض شمع و کوئل اصلی برای مصرف بنزین بهینه.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">نگهداری دوره‌ای</span>
+          <h3>سرویس دوره‌ای ۱۰ تا ۱۰۰ هزار کیلومتر</h3>
+          <p>تعویض روغن موتور با استاندارد API SP، فیلتر روغن و هوای اورجینال، چکاپ لنت‌ها، باتری، ضد یخ و بررسی ۲۰ نقطه ایمنی سفر.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">زیربندی و ایمنی</span>
+          <h3>جلوبندی، سیستم تعلیق و ترمز الکترونیکی</h3>
+          <p>تعمیر کمک‌فنرهای بادی و برقی، رفع کوبش کمک‌فنر خودروهای مونتاژی، هواگیری ترمز برقی EPB و تنظیم زوایای چرخ.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="warranty">
+      <div class="section-head">
+        <h2>تعهد شفافیت پیش از باز کردن خودرو</h2>
+        <p>تجربه مراجعه بدون اضطراب هزینه‌های ناگهانی یا قطعات متفرقه.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-kicker">گام ۱</span>
+          <h3>اعلام پیش‌فاکتور دقیق قبل از کار</h3>
+          <p>پس از عیب‌یابی اولیه، هزینه دقیق قطعه اصلی و اجرت مصوب به صورت مکتوب تایید می‌شود و بدون هماهنگی شما قطعه تعویض نمی‌گردد.</p>
+        </div>
+        <div class="card">
+          <span class="card-kicker">گام ۲</span>
+          <h3>ارسال تصویر قطعه نو و داغی</h3>
+          <p>در حین تعمیر، تصویر شماره فنی قطعه اصلی نصب‌شده و داغی قطعات تعویض‌شده از طریق واتساپ برای مالک خودرو ارسال می‌گردد.</p>
+        </div>
+        <div class="card">
+          <span class="card-kicker">گام ۳</span>
+          <h3>تحویل به موقع با فاکتور گارانتی</h3>
+          <p>تمام خدمات تعمیر موتور و گیربکس همراه با مهر گارانتی کتبی عملکرد تحویل داده می‌شوند.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="card" style="max-width:780px; margin:0 auto;">
+        <h2 style="font-size:1.5rem; font-weight:900; margin-bottom:8px;">رزرو نوبت سرویس دوره‌ای و پذیرش کارگاهی</h2>
+        <p style="font-size:0.92rem; color:var(--text-sub); margin-bottom:22px;">مشخصات خودرو را ثبت کنید تا نوبت بدون معطلی و تهیه قطعات اصلی پیش از حضورتان هماهنگ شود.</p>
+
+        <form class="booking-form" onsubmit="submitAutoBooking(event)">
+          <div class="form-row">
+            <div>
+              <label for="aName">نام مالک خودرو</label>
+              <input id="aName" type="text" required placeholder="مثال: رضا کریمی">
+            </div>
+            <div>
+              <label for="aPhone">شماره تماس</label>
+              <input id="aPhone" type="tel" required placeholder="09120000000">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="aModel">مدل خودرو</label>
+              <select id="aModel">
+                <option value="فونیکس / تیگو ۷ و ۸ پرو">فونیکس / تیگو ۷ و ۸ پرو</option>
+                <option value="آریزو ۵ / ۶ / ۸">آریزو ۵ / ۶ / ۸</option>
+                <option value="فیدلیتی / دیگنیتی / رسپکت">فیدلیتی / دیگنیتی / رسپکت</option>
+                <option value="جک / KMC / هایما / لاماری">جک / KMC / هایما / لاماری</option>
+                <option value="هیوندای / کیا / تویوتا وارداتی">هیوندای / کیا / تویوتا وارداتی</option>
+              </select>
+            </div>
+            <div>
+              <label for="aService">نوع خدمت یا سرویس</label>
+              <select id="aService">
+                <option value="سرویس دوره‌ای (روغن موتور، فیلترها و چکاپ)">سرویس دوره‌ای (روغن موتور، فیلترها و چکاپ)</option>
+                <option value="تعویض روغن و سرویس گیربکس CVT / DCT">تعویض روغن و سرویس گیربکس CVT / DCT</option>
+                <option value="دیاگ و عیب‌یابی موتور توربو">دیاگ و عیب‌یابی موتور توربو</option>
+                <option value="بازدید جلوبندی و سیستم ترمز">بازدید جلوبندی و سیستم ترمز</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="aKm">کیلومتر فعلی خودرو</label>
+              <input id="aKm" type="text" placeholder="مثال: ۴۰,۰۰۰ کیلومتر">
+            </div>
+            <div>
+              <label for="aDay">زمان ترجیحی پذیرش</label>
+              <select id="aDay">
+                <option value="فردا صبح (۸:۳۰ تا ۱۲)">فردا صبح (۸:۳۰ تا ۱۲)</option>
+                <option value="نزدیک‌ترین نوبت خالی هفته">نزدیک‌ترین نوبت خالی هفته</option>
+                <option value="پنج‌شنبه صبح">پنج‌شنبه صبح</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">ثبت نوبت و ارسال مشخصات خودرو به واتساپ پذیرش</button>
+        </form>
+        <div class="booking-confirm" id="aConfirm"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="auto-footer">
+    <div>دموی اختصاصی تعمیرگاه تخصصی خودرو — طراحی و مهندسی سرعت توسط <a href="/">Scail Studio (استودیو اسکیل)</a></div>
+    <div style="margin-top:6px;">سفارش سایت تخصصی تعمیرگاه و خودرو: <a href="tel:+989197073922">۰۹۱۹۷۰۷۳۹۲۲</a></div>
   </footer>
+
+  <script>
+    const autoBrands = {
+      chinese: [
+        { t: 'فونیکس، تیگو ۷ و ۸ پرو، آریزو ۵/۶', d: 'سرویس کامل گیربکس CVT و دوکلاچه تر (WDCT)، تعویض صافی و روغن استاندارد کارخانه' },
+        { t: 'فیدلیتی، دیگنیتی، جک S5 و هایما S7', d: 'شست‌وشوی انژکتورهای GDI، بررسی بوست توربو و تعویض کیت تسمه و زنجیر تایم' },
+        { t: 'KMC J7 / T8، لاماری ایما و چانگان', d: 'دیاگ اصلی رفع ارور سنسور اکسیژن و ریتم دنده، سرویس سیستم خنک‌کننده' }
+      ],
+      import: [
+        { t: 'هیوندای و کیا (سانتافه، اسپورتیج، اپتیما، سوناتا)', d: 'اورهال موتورهای GDI و MPI، سرویس گیربکس ۶ و ۸ سرعته اتومات و چکاپ پمپ روغن' },
+        { t: 'تویوتا و لکسوس (کمری، راو۴، کرولا، NX)', d: 'سرویس سیستم هیبرید، خنک‌کاری باتری، تنظیم سوپاپ و تعویض صافی اصلی گیربکس' },
+        { t: 'خودروهای آلمانی و نیسان (تالیسمان، کولیوس، بنز)', d: 'برنامه‌ریزی ECU با دیاگ تخصصی، سرویس گیربکس ۷ دنده و جلوبندی آلومینیومی' }
+      ]
+    };
+
+    function switchAutoGroup(key, btn) {
+      document.querySelectorAll('.diag-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const list = document.getElementById('autoBrandList');
+      list.innerHTML = autoBrands[key].map(i => `<li><strong>${i.t}</strong>${i.d}</li>`).join('');
+    }
+
+    function submitAutoBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('aName').value.trim();
+      const phone = document.getElementById('aPhone').value.trim();
+      const model = document.getElementById('aModel').value;
+      const srv = document.getElementById('aService').value;
+      const km = document.getElementById('aKm').value.trim();
+      const day = document.getElementById('aDay').value;
+      const msg = `سلام، از دموی تعمیرگاه استودیو اسکیل درخواست نوبت سرویس دارم:\nنام: ${name}\nموبایل: ${phone}\nخودرو: ${model}${km ? ` (${km})` : ''}\nسرویس: ${srv}\nزمان: ${day}`;
+      const confirmBox = document.getElementById('aConfirm');
+      confirmBox.innerHTML = `درخواست پذیرش برای خودروی <strong>${model}</strong> آماده شد. <a href="https://wa.me/989197073922?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" style="color:#f59e0b; text-decoration:underline;">اینجا کلیک کنید تا پیام نوبت در واتساپ ارسال شود ←</a>`;
+      confirmBox.style.display = 'block';
+    }
+  </script>
 </body>
 </html>

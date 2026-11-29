@@ -4,195 +4,652 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, follow">
-  <meta name="description" content="پیش‌نمایش وب‌سایت کلینیک پزشکی و نوبت‌دهی آنلاین طراحی شده توسط استودیو اسکیل.">
-  <title>دموی کلینیک و مراکز درمانی | Scale Studio</title>
+  <title>کلینیک تخصصی دندان‌پزشکی زیبایی نگین | ایمپلنت و لمینت | دموی Scail Studio</title>
+  <meta name="description" content="نمونه زنده وب‌سایت کلینیک دندان‌پزشکی زیبایی و ایمپلنت دیجیتال طراحی‌شده توسط استودیو اسکیل؛ همراه با معرفی درمان‌ها، نظرات مراجعین و رزرو سریع واتساپی.">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+  <link rel="preload" href="../fonts/iranyekan/iranyekanwebblack.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../fonts/iranyekan/iranyekanwebregular.woff" as="font" type="font/woff" crossorigin>
+
   <style>
     @font-face {
       font-family: 'IRANYekan';
       src: url('../fonts/iranyekan/iranyekanwebregular.woff') format('woff');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'IRANYekan';
+      src: url('../fonts/iranyekan/iranyekanwebmedium.woff') format('woff');
+      font-weight: 500; font-style: normal; font-display: swap;
     }
     @font-face {
       font-family: 'IRANYekan';
       src: url('../fonts/iranyekan/iranyekanwebbold.woff') format('woff');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'IRANYekan';
+      src: url('../fonts/iranyekan/iranyekanwebblack.woff') format('woff');
+      font-weight: 900; font-style: normal; font-display: swap;
     }
 
     :root {
-      --bg-base: #09090b;
-      --bg-surface: #121215;
-      --bg-surface-elevated: #18181c;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-prominent: rgba(255, 255, 255, 0.16);
-      --sand-warm: #f4f1ea;
-      --text-white: #ffffff;
-      --text-main: #f4f4f5;
-      --text-sub: #a1a1aa;
-      --text-muted: #71717a;
+      --bg-base: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-soft: #f2f4f3;
+      --accent-teal: #0f4c45;
+      --accent-teal-hover: #0a3833;
+      --accent-ink: #111827;
+      --text-sub: #4b5563;
+      --text-muted: #6b7280;
+      --border-subtle: #e2e6e4;
+      --font-body: 'IRANYekan', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: 'IRANYekan', 'Vazirmatn', system-ui, sans-serif;
-      min-height: 100vh;
+      background: var(--bg-base);
+      color: var(--accent-ink);
+      font-family: var(--font-body);
+      line-height: 1.85;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    .demo-top-notice {
+      background: #111111;
+      color: #f4f4f5;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .demo-top-notice a {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    header.clinic-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .clinic-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .clinic-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-teal);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .clinic-name { font-weight: 900; font-size: 1.02rem; display: block; line-height: 1.25; }
+    .clinic-sub { font-size: 0.76rem; color: var(--text-muted); display: block; }
+
+    .nav-menu { display: none; gap: 24px; align-items: center; }
+    @media (min-width: 860px) { .nav-menu { display: flex; } }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .nav-menu a:hover { color: var(--accent-teal); }
+
+    .nav-ctas { display: flex; align-items: center; gap: 10px; }
+    .btn-tel-outline {
+      display: none;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+    @media (min-width: 600px) { .btn-tel-outline { display: inline-flex; } }
+    .btn-book-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: var(--accent-teal);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+    .btn-book-nav:hover { background: var(--accent-teal-hover); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero-section {
+      padding: 56px 0 64px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero-section { grid-template-columns: 1.15fr 0.85fr; padding: 72px 0 76px; }
+    }
+    .eyebrow {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.32;
+      margin-bottom: 18px;
+      color: var(--accent-ink);
+    }
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-sub);
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 26px;
+      border-radius: 12px;
+      background: var(--accent-teal);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-teal-hover); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .hero-treatment-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 28px;
+      overflow: hidden;
+    }
+    .panel-title {
+      font-weight: 800;
+      font-size: 1.04rem;
+      margin-bottom: 16px;
+      color: var(--accent-ink);
+    }
+    .service-switchers {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .sw-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-base);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .sw-btn.active {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #ffffff;
+    }
+    .service-detail-box {
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .service-detail-box h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; }
+    .service-detail-box p { font-size: 0.9rem; color: var(--text-sub); margin-bottom: 14px; }
+    .detail-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      font-size: 0.84rem;
+    }
+    .detail-stats strong { display: block; color: var(--accent-ink); }
+
+    /* Sections */
+    .section { padding: 56px 0; border-top: 1px solid var(--border-subtle); }
+    .section-head { margin-bottom: 32px; max-width: 680px; }
+    .section-head h2 { font-size: clamp(1.45rem, 2.5vw, 1.95rem); font-weight: 900; margin-bottom: 10px; }
+    .section-head p { color: var(--text-sub); font-size: 0.98rem; }
+
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .tab-btn {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent-ink);
+      border-color: var(--accent-ink);
+      color: #ffffff;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 780px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 820px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 26px;
+      overflow: hidden;
+    }
+    .card-kicker { font-size: 0.8rem; font-weight: 700; color: var(--accent-teal); display: block; margin-bottom: 8px; }
+    .card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 10px; }
+    .card p { font-size: 0.92rem; color: var(--text-sub); }
+
+    /* Location Map & Booking */
+    .map-frame {
+      background: #eef2f0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .map-svg-box {
+      width: 100%;
+      height: 210px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      direction: rtl;
+      gap: 10px;
       text-align: center;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 64px 64px;
+      padding: 20px;
     }
 
-    .container {
-      max-width: 640px;
+    .booking-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 560px) { .form-row { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: var(--accent-ink); }
+    input, select, textarea {
       width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-prominent);
-      border-radius: 24px;
-      padding: 52px 36px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-    }
-
-    .icon-wrapper {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 24px;
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-prominent);
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--sand-warm);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 16px;
-      border-radius: 9999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: rgba(244, 241, 234, 0.06);
-      color: var(--sand-warm);
-      border: 1px solid var(--border-prominent);
-      margin-bottom: 22px;
-    }
-
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      background-color: #e4e4e7;
-      border-radius: 50%;
-    }
-
-    h1 {
-      font-size: 1.85rem;
-      font-weight: 900;
-      line-height: 1.4;
-      margin-bottom: 14px;
-      color: var(--text-white);
-    }
-
-    p {
-      color: var(--text-sub);
-      font-size: 0.98rem;
-      line-height: 1.85;
-      margin-bottom: 32px;
-    }
-
-    .features-list {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 38px;
-    }
-
-    .feature-tag {
-      background: var(--bg-surface-elevated);
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
       border: 1px solid var(--border-subtle);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      color: #e4e4e7;
+      background: var(--bg-base);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--accent-ink);
     }
-
-    .btn-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--sand-warm);
-      color: #09090b;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 13px 32px;
-      border-radius: 12px;
-      transition: all 0.25s ease;
-    }
-
-    .btn-back:hover {
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-teal);
       background: #ffffff;
-      transform: translateY(-2px);
+    }
+    .booking-confirm {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
-    .btn-back svg { width: 18px; height: 18px; }
-
-    footer {
-      margin-top: 32px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    footer.clinic-footer {
+      margin-top: 40px;
+      padding: 40px 24px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-sub);
     }
+    footer.clinic-footer a { color: var(--accent-ink); font-weight: 700; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="icon-wrapper">
-      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15M8.25 12h7.5M12 8.25v7.5" />
-      </svg>
-    </div>
-
-    <div class="badge">
-      <span class="badge-dot"></span>
-      در حال آماده‌سازی و پیاده‌سازی نهایی
-    </div>
-
-    <h1>دموی کلینیک پزشکی و دندان‌پزشکی تخصصی</h1>
-    <p>معماری سامانه نوبت‌دهی آنلاین هوشمند، نمایش رزومه و اعضای کادر درمان، کاتالوگ خدمات و تعرفه‌ها و پرونده سریع مراجعین با ارتباط مستقیم به سیستم منشی.</p>
-
-    <div class="features-list">
-      <span class="feature-tag">✦ سیستم نوبت‌دهی آنلاین</span>
-      <span class="feature-tag">✦ کاتالوگ تعرفه خدمات</span>
-      <span class="feature-tag">✦ پروفایل کادر درمان</span>
-      <span class="feature-tag">✦ هماهنگی مستقیم در واتساپ</span>
-    </div>
-
-    <a href="/" class="btn-back">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-      </svg>
-      بازگشت به صفحه اصلی استودیو اسکیل
-    </a>
+  <div class="demo-top-notice">
+    <span>نمونه دموی زنده طراحی‌شده توسط Scail Studio (استودیو اسکیل)</span>
+    <a href="/">بازگشت به صفحه اصلی و تعرفه‌ها ←</a>
   </div>
 
-  <footer>
-    &copy; Scale Studio (استودیو اسکیل) | معماری وب‌سایت‌های صنفی
+  <header class="clinic-nav">
+    <div class="nav-wrap">
+      <a href="#top" class="clinic-brand">
+        <div class="clinic-mark">ن</div>
+        <div>
+          <span class="clinic-name">کلینیک دندان‌پزشکی زیبایی نگین</span>
+          <span class="clinic-sub">ایمپلنت دیجیتال و اصلاح طرح لبخند</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" aria-label="منوی کلینیک">
+        <a href="#treatments">ایمپلنت و لمینت</a>
+        <a href="#reviews">تجربه مراجعین</a>
+        <a href="#location">آدرس و نقشه</a>
+        <a href="#booking">رزرو سریع نوبت</a>
+      </nav>
+
+      <div class="nav-ctas">
+        <a href="tel:+989197073922" class="btn-tel-outline">۰۹۱۹۷۰۷۳۹۲۲</a>
+        <a href="#booking" class="btn-book-nav">نوبت ویزیت رایگان</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero-section">
+      <div>
+        <span class="eyebrow">طراحی دیجیتال لبخند و کاشت ایمپلنت با حداقل تهاجم</span>
+        <h1>لبخند طبیعی و ماندگار؛ با استاندارد کلینیک‌های تخصصی زیبایی</h1>
+        <p class="hero-lead">از اسکن سه‌بعدی بدون قالب‌گیری خمیری تا لمینت سرامیکی فوق‌نازک و ایمپلنت فوری زیر نظر متخصصین پروتز و زیبایی؛ با امکان مشاوره شفاف هزینه و رزرو مستقیم نوبت در واتساپ.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn-primary">رزرو نوبت و استعلام هزینه در واتساپ</a>
+          <a href="tel:+989197073922" class="btn-secondary">تماس مستقیم با پذیرش</a>
+        </div>
+      </div>
+
+      <div class="hero-treatment-panel">
+        <div class="panel-title">بررسی فوری خدمات و شرایط درمان</div>
+        <div class="service-switchers">
+          <button type="button" class="sw-btn active" onclick="selectClinicService(0, this)">ایمپلنت دیجیتال</button>
+          <button type="button" class="sw-btn" onclick="selectClinicService(1, this)">لمینت سرامیکی E-max</button>
+          <button type="button" class="sw-btn" onclick="selectClinicService(2, this)">کامپوزیت ونیر طبیعی</button>
+          <button type="button" class="sw-btn" onclick="selectClinicService(3, this)">بلیچینگ و جرم‌گیری</button>
+        </div>
+        <div class="service-detail-box" id="clinicServiceBox">
+          <h3 id="srvTitle">کاشت ایمپلنت دیجیتال تک‌مرحله‌ای</h3>
+          <p id="srvDesc">جراحی دقیق بدون برش وسیع لثه با راهنمای جراحی سه‌بعدی (Surgical Guide) و برندهای معتبر کره‌ای و سوییسی با ضمانت کتبی.</p>
+          <div class="detail-stats">
+            <div><span style="color:var(--text-muted);">مدت زمان جلسه:</span><strong id="srvTime">۴۵ دقیقه (بی‌حسی دیجیتال)</strong></div>
+            <div><span style="color:var(--text-muted);">شرایط پرداخت:</span><strong id="srvPay">نقدی و اقساط چندمرحله‌ای</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="treatments">
+      <div class="section-head">
+        <h2>خدمات تخصصی ایمپلنت، لمینت و طراحی لبخند</h2>
+        <p>فرآیند شفاف درمان از نخستین جلسه مشاوره و عکس‌برداری تا تحویل نهایی روکش یا لمینت.</p>
+      </div>
+
+      <div class="tab-bar">
+        <button type="button" class="tab-btn active" onclick="switchTreatmentGroup('implant', this)">ایمپلنت دیجیتال و بازسازی</button>
+        <button type="button" class="tab-btn" onclick="switchTreatmentGroup('laminate', this)">لمینت سرامیکی و کامپوزیت</button>
+      </div>
+
+      <div class="grid-3" id="implantGrid">
+        <div class="card">
+          <span class="card-kicker">مرحله اول</span>
+          <h3>اسکن CBCT و شبیه‌سازی سه‌بعدی استخوان</h3>
+          <p>بررسی تراکم استخوان فک بدون خطای چشمی و تعیین دقیق زاویه کاشت پایه با دقت زیر میلی‌متر پیش از شروع درمان.</p>
+        </div>
+        <div class="card">
+          <span class="card-kicker">مرحله دوم</span>
+          <h3>جراحی راهنما (بدون بخیه و درد شدید)</h3>
+          <p>استفاده از سرجیکال گاید اختصاصی که ورم پس از کاشت را به حداقل می‌رساند تا مراجعه‌کننده همان روز به فعالیت عادی برگردد.</p>
+        </div>
+        <div class="card">
+          <span class="card-kicker">مرحله سوم</span>
+          <h3>روکش زیرکونیا یا سرامیک هم‌رنگ دندان</h3>
+          <p>قالب‌گیری دیجیتال برای ساخت تاج دندان بدون لبه‌های تیره فلزی، کاملاً هم‌تراز با جویدن طبیعی.</p>
+        </div>
+      </div>
+
+      <div class="grid-3" id="laminateGrid" style="display:none;">
+        <div class="card">
+          <span class="card-kicker">طراحی لبخند اختصاصی</span>
+          <h3>تست لبخند موقت (Mock-up) قبل از تراش</h3>
+          <p>پیش از انجام هر کاری، فرم و بلندی دندان‌های جدید را به‌صورت موقت روی دندان خودتان می‌بینید و رنگ دلخواه را تایید می‌کنید.</p>
+        </div>
+        <div class="card">
+          <span class="card-kicker">کمترین ضخامت</span>
+          <h3>لمینت فوق‌نازک بدون آسیب به مینای دندان</h3>
+          <p>تراش محافظه‌کارانه در سطح میکرو و استفاده از سرامیک E-max ضدلک با شفافیت طبیعی مینای دندان.</p>
+        </div>
+        <div class="card">
+          <span class="card-kicker">تحویل سریع</span>
+          <h3>تکمیل درمان در دو جلسه منظم</h3>
+          <p>ساخت آزمایشگاهی دقیق با اسکن دیجیتال بدون نیاز به قالب‌گیری خمیری و تحویل لبخند نهایی ظرف ۱۰ روز کاری.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="section-head">
+        <h2>تجربه مراجعین کلینیک</h2>
+        <p>نظرات ثبت‌شده پس از اتمام دوره درمان ایمپلنت و اصلاح طرح لبخند.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-kicker">لمینت سرامیکی ۸ واحد بالا</span>
+          <h3>«هیچ رنگ غیرطبیعی و گچی وجود ندارد»</h3>
+          <p>بزرگ‌ترین نگرانی من مصنوعی شدن دندان‌ها بود، اما قبل از تراش تست موقت لبخند گذاشتند و دقیقاً مطابق فرم صورتم تنظیم شد.</p>
+          <div style="margin-top:14px; font-weight:700; font-size:0.85rem; color:var(--accent-ink);">خانم مریم کاظمی • تیر ۱۴۰۵</div>
+        </article>
+        <article class="card">
+          <span class="card-kicker">کاشت ۲ واحد ایمپلنت دیجیتال</span>
+          <h3>«اصلاً انتظار نداشتم این‌قدر سریع و بدون درد باشد»</h3>
+          <p>در یک جلسه هر دو پایه را با راهنمای جراحی کار گذاشتند و شب اول حتی نیاز به مسکن قوی پیدا نکردم. شفافیت هزینه هم از روز اول کامل بود.</p>
+          <div style="margin-top:14px; font-weight:700; font-size:0.85rem; color:var(--accent-ink);">آقای امیرحسین شریفی • مرداد ۱۴۰۵</div>
+        </article>
+        <article class="card">
+          <span class="card-kicker">کامپوزیت ونیر طبیعی</span>
+          <h3>«ظرافت کار و زمان‌بندی دقیق پذیرش»</h3>
+          <p>بدون معطلی در سالن انتظار نوبت من انجام شد و تمام مراحل پالیش و هم‌سطح‌سازی با حوصله تکمیل گردید.</p>
+          <div style="margin-top:14px; font-weight:700; font-size:0.85rem; color:var(--accent-ink);">خانم سارا رضوی • مهر ۱۴۰۵</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="grid-2">
+        <div>
+          <div class="section-head" style="margin-bottom:20px;">
+            <h2>موقعیت کلینیک و ساعات پذیرش</h2>
+            <p>شنبه تا چهارشنبه از ساعت ۱۰ الی ۲۰ • پنج‌شنبه‌ها ۱۰ الی ۱۶ (نوبت‌دهی با هماهنگی قبلی)</p>
+          </div>
+          <div class="map-frame">
+            <div class="map-svg-box">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0f4c45" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <strong>موقعیت نمونه کلینیک دندان‌پزشکی زیبایی نگین</strong>
+              <span style="font-size:0.86rem; color:var(--text-sub);">دسترسی مستقیم از بزرگراه و پارکینگ اختصاصی مراجعین • لوکیشن دقیق پس از ثبت نوبت به واتساپ شما ارسال می‌شود</span>
+              <a href="tel:+989197073922" class="btn-secondary" style="min-height:40px; font-size:0.85rem;">تماس جهت راهنمایی مسیر</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="booking">
+          <h2 style="font-size:1.4rem; font-weight:900; margin-bottom:8px;">فرم رزرو سریع نوبت در واتساپ</h2>
+          <p style="font-size:0.9rem; color:var(--text-sub); margin-bottom:20px;">اطلاعات را وارد کنید تا درخواست مشاوره یا نوبت معاینه مستقیماً برای منشی در واتساپ ارسال شود.</p>
+
+          <form class="booking-form" onsubmit="submitClinicBooking(event)">
+            <div class="form-row">
+              <div>
+                <label for="cName">نام و نام خانوادگی</label>
+                <input id="cName" type="text" required placeholder="مثال: سارا احمدی">
+              </div>
+              <div>
+                <label for="cPhone">شماره موبایل</label>
+                <input id="cPhone" type="tel" required placeholder="09120000000">
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="cService">خدمت مورد نظر</label>
+                <select id="cService">
+                  <option value="مشاوره و معاینه ایمپلنت دیجیتال">مشاوره و معاینه ایمپلنت دیجیتال</option>
+                  <option value="لمینت سرامیکی E-max و طراحی لبخند">لمینت سرامیکی E-max و طراحی لبخند</option>
+                  <option value="کامپوزیت ونیر طبیعی">کامپوزیت ونیر طبیعی</option>
+                  <option value="بلیچینگ و جرم‌گیری">بلیچینگ و جرم‌گیری</option>
+                </select>
+              </div>
+              <div>
+                <label for="cDay">روز پیشنهادی مراجعه</label>
+                <select id="cDay">
+                  <option value="اولین نوبت خالی هفته">اولین نوبت خالی هفته</option>
+                  <option value="شنبه تا دوشنبه (عصر)">شنبه تا دوشنبه (عصر)</option>
+                  <option value="سه‌شنبه تا پنج‌شنبه">سه‌شنبه تا پنج‌شنبه</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="cNote">توضیح کوتاه (اختیاری)</label>
+              <input id="cNote" type="text" placeholder="تعداد دندان یا درخواست ارسال عکس OPG">
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">تایید و ارسال درخواست به واتساپ منشی</button>
+          </form>
+          <div class="booking-confirm" id="cConfirm"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="clinic-footer">
+    <div>دموی اختصاصی کلینیک دندان‌پزشکی زیبایی — طراحی و مهندسی سرعت توسط <a href="/">Scail Studio (استودیو اسکیل)</a></div>
+    <div style="margin-top:6px;">سفارش سایت اختصاصی کلینیک: <a href="tel:+989197073922">۰۹۱۹۷۰۷۳۹۲۲</a></div>
   </footer>
+
+  <script>
+    const clinicServices = [
+      {
+        title: 'کاشت ایمپلنت دیجیتال تک‌مرحله‌ای',
+        desc: 'جراحی دقیق بدون برش وسیع لثه با راهنمای جراحی سه‌بعدی (Surgical Guide) و برندهای معتبر کره‌ای و سوییسی با ضمانت کتبی.',
+        time: '۴۵ دقیقه (بی‌حسی دیجیتال)',
+        pay: 'نقدی و اقساط چندمرحله‌ای'
+      },
+      {
+        title: 'لمینت سرامیکی E-max فوق‌نازک',
+        desc: 'طراحی لبخند بر اساس تناسب چهره با پیش‌نمایش موقت قبل از تراش و سرامیک ضدلک با ماندگاری رنگ بالا.',
+        time: '۲ جلسه منظم (اسکن دیجیتال)',
+        pay: 'امکان پرداخت در ۲ قسط'
+      },
+      {
+        title: 'کامپوزیت ونیر با بافت طبیعی',
+        desc: 'فرم‌دهی لبه شفاف دندان با برندهای ژاپنی و آلمانی بدون برجستگی غیرطبیعی و همراه با پالیش دوره‌ای.',
+        time: '۱ جلسه کامل برای فک بالا',
+        pay: 'شفاف بر اساس هر واحد دندان'
+      },
+      {
+        title: 'بلیچینگ لیزری مطبی بدون حساسیت',
+        desc: 'روشن‌سازی چنددرجه‌ای رنگ طبیعی دندان با ژل محافظ لثه و کیت مراقبت پس از درمان.',
+        time: '۴۰ دقیقه مطب',
+        pay: 'تعرفه واحد هر جلسه'
+      }
+    ];
+
+    function selectClinicService(idx, btn) {
+      document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const s = clinicServices[idx];
+      document.getElementById('srvTitle').textContent = s.title;
+      document.getElementById('srvDesc').textContent = s.desc;
+      document.getElementById('srvTime').textContent = s.time;
+      document.getElementById('srvPay').textContent = s.pay;
+    }
+
+    function switchTreatmentGroup(group, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('implantGrid').style.display = group === 'implant' ? 'grid' : 'none';
+      document.getElementById('laminateGrid').style.display = group === 'laminate' ? 'grid' : 'none';
+    }
+
+    function submitClinicBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      const service = document.getElementById('cService').value;
+      const day = document.getElementById('cDay').value;
+      const note = document.getElementById('cNote').value.trim();
+      const msg = `سلام، از دموی کلینیک استودیو اسکیل درخواست رزرو نوبت دارم:\nنام: ${name}\nموبایل: ${phone}\nخدمت: ${service}\nزمان پیشنهادی: ${day}${note ? `\nتوضیح: ${note}` : ''}`;
+      const confirmBox = document.getElementById('cConfirm');
+      confirmBox.innerHTML = `درخواست نوبت برای <strong>${name}</strong> آماده شد. <a href="https://wa.me/989197073922?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" style="color:#0f4c45; text-decoration:underline;">اینجا کلیک کنید تا پیام آماده در واتساپ ارسال شود ←</a>`;
+      confirmBox.style.display = 'block';
+    }
+  </script>
 </body>
 </html>
