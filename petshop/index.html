@@ -65,9 +65,9 @@
     }
 
     :root {
-      --bg: #FFFDF9;
-      --surface: #F7F3EE;
-      --surface-alt: #FFF7ED;
+      --bg: #FAF8F5;
+      --surface: #F3EFEA;
+      --surface-warm: #FFF4EB;
       --card: #FFFFFF;
       --text: #18181B;
       --muted: #52525B;
@@ -78,13 +78,15 @@
       --accent-hover: #C2410C;
       --accent-soft: #FFEDD5;
       --accent-text: #9A3412;
+      --teal: #1E4E4A;
+      --teal-dark: #153936;
       --success: #15803D;
       --danger: #DC2626;
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
       --shadow-sm: 0 2px 10px rgba(24, 24, 27, 0.04);
-      --shadow-md: 0 12px 32px rgba(24, 24, 27, 0.08);
+      --shadow-md: 0 14px 36px rgba(24, 24, 27, 0.08);
       --font: 'IRANYekan', system-ui, -apple-system, sans-serif;
     }
 
@@ -92,6 +94,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -123,22 +126,30 @@
     }
 
     .container {
-      max-width: 1280px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Top Announcement Bar */
+    /* Top Utility Bar */
     .topbar {
-      background: #18181B;
-      color: #FAFAFA;
-      font-size: 12.5px;
-      padding: 9px 16px;
-      text-align: center;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .topbar-inner {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-msg {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
     }
     .topbar-dot {
       width: 7px;
@@ -148,36 +159,46 @@
       flex-shrink: 0;
     }
 
-    /* Header */
+    /* Integrated Hero Shell (Inspired by clean editorial split + teal/orange contrast) */
+    .hero-shell {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 56px;
+    }
+
+    /* Header inside hero shell */
     .header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(255, 253, 249, 0.92);
+      z-index: 45;
+      background: rgba(21, 57, 54, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      height: 76px;
+      gap: 18px;
+      height: 72px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       flex-shrink: 0;
     }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: var(--accent);
       color: #FFFFFF;
       display: grid;
@@ -192,171 +213,142 @@
     }
 
     .brand-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: -0.02em;
       line-height: 1.25;
+      color: #FFFFFF;
     }
 
     .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
       line-height: 1.3;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .nav-links a:hover {
+      color: #FDBA74;
     }
 
     .search-box {
       flex: 1;
-      max-width: 440px;
+      max-width: 320px;
       position: relative;
     }
 
     .search-box input {
       width: 100%;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: #FFFFFF;
-      padding: 0 42px 0 16px;
-      font-size: 13.5px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      padding: 0 38px 0 14px;
+      font-size: 13px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: background 0.2s, border-color 0.2s;
     }
-
+    .search-box input::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+    }
     .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #FDBA74;
     }
 
     .search-icon {
       position: absolute;
-      right: 14px;
+      right: 12px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--subtle);
+      color: rgba(255, 255, 255, 0.7);
       pointer-events: none;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
     .icon-btn {
-      height: 42px;
-      padding: 0 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: #FFFFFF;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
+      gap: 7px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
-      position: relative;
     }
-
     .icon-btn:hover {
-      border-color: var(--text);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.16);
     }
-
     .icon-btn.primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #FFFFFF;
     }
-
     .icon-btn.primary:hover {
       background: var(--accent-hover);
-      border-color: var(--accent-hover);
     }
 
     .badge-count {
-      min-width: 20px;
-      height: 20px;
-      padding: 0 6px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
       border-radius: 999px;
-      background: #18181B;
-      color: #FFFFFF;
+      background: #FFFFFF;
+      color: var(--teal-dark);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
     .icon-btn.primary .badge-count {
-      background: #FFFFFF;
       color: var(--accent);
     }
 
-    /* Hero Section — Full-bleed Visual Banner */
-    .hero {
-      padding: 28px 0 28px;
-    }
-
-    .hero-banner {
-      position: relative;
-      min-height: 450px;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: #FFF7ED;
-      border: 1px solid rgba(234, 88, 12, 0.14);
+    /* Hero Content */
+    .hero-grid {
       display: grid;
       grid-template-columns: 1fr 1.05fr;
-      align-items: stretch;
-    }
-
-    .hero-media-full {
-      position: relative;
-      min-height: 450px;
-      overflow: hidden;
-      background: #F5E6D3;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 48px 50px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 12px;
+      gap: 36px;
+      align-items: center;
+      padding: 36px 0 12px;
     }
 
     .hero-title {
-      font-size: clamp(28px, 3.6vw, 44px);
+      font-size: clamp(28px, 3.8vw, 46px);
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.28;
       letter-spacing: -0.02em;
-      margin-bottom: 16px;
-      color: var(--text);
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+    .hero-title .highlight {
+      color: #FB923C;
     }
 
     .hero-desc {
-      font-size: 15.5px;
-      color: var(--muted);
-      max-width: 500px;
-      margin-bottom: 28px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 480px;
+      margin-bottom: 24px;
       line-height: 1.8;
     }
 
@@ -364,14 +356,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .btn {
-      height: 48px;
-      padding: 0 24px;
-      border-radius: 12px;
-      font-size: 14px;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 11px;
+      font-size: 13.5px;
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
@@ -391,6 +383,15 @@
       transform: translateY(-1px);
     }
 
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
     .btn-outline {
       background: #FFFFFF;
       border-color: var(--border-strong);
@@ -404,190 +405,242 @@
     .hero-trust {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
+      gap: 18px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 500;
     }
-
     .hero-trust span {
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .hero-trust svg {
-      color: var(--accent);
-    }
-
-    /* Promo Banners Grid */
-    .promo-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .promo-card {
-      position: relative;
-      min-height: 270px;
+    .hero-visual {
       border-radius: var(--radius-lg);
       overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-      border: 1px solid var(--border);
-      background: #18181B;
+      aspect-ratio: 16 / 10;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-
-    .promo-card img {
-      position: absolute;
-      inset: 0;
+    .hero-visual img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.45s ease;
     }
 
-    .promo-card:hover img {
-      transform: scale(1.04);
-    }
-
-    .promo-overlay {
+    /* Overlapping 5-Item Featured Strip (like "Your plays" in reference) */
+    .quick-strip-wrap {
+      margin-top: -36px;
       position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 28px 30px;
-      background: linear-gradient(to top, rgba(24, 24, 27, 0.88) 0%, rgba(24, 24, 27, 0.45) 60%, transparent 100%);
-      color: #FFFFFF;
+      z-index: 10;
     }
 
-    .promo-kicker {
-      font-size: 12px;
-      font-weight: 700;
-      color: #FDBA74;
-      margin-bottom: 6px;
+    .quick-strip-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
     }
 
-    .promo-title {
-      font-size: 20px;
+    .quick-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .quick-strip-title {
+      font-size: 17px;
       font-weight: 800;
-      line-height: 1.4;
-      margin-bottom: 14px;
     }
 
-    .promo-btn {
-      display: inline-flex;
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .quick-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 8px;
-      height: 38px;
-      padding: 0 16px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #FFFFFF;
+    }
+
+    .quick-item:hover,
+    .quick-item.active {
+      border-color: var(--accent);
+      background: var(--surface-warm);
+      transform: translateY(-2px);
+    }
+
+    .quick-item img {
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .quick-item-title {
       font-size: 13px;
       font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .promo-btn:hover {
-      background: var(--accent-hover);
+      color: var(--text);
     }
 
-    /* Pet Type Quick Selector */
+    .quick-item-cta {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      margin-top: auto;
+    }
+    .quick-item:nth-child(odd) .quick-item-cta {
+      background: var(--teal);
+    }
+
+    /* Sections */
     .section {
-      padding: 36px 0;
+      padding: 28px 0;
     }
 
+    /* Two Slim Contrast Strips (like reference middle slim banners) */
+    .slim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .slim-banner {
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid var(--border);
+    }
+    .slim-banner.teal {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .slim-banner.light {
+      background: #FFFFFF;
+      color: var(--text);
+    }
+    .slim-banner img {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .slim-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .slim-sub {
+      font-size: 12.5px;
+      opacity: 0.8;
+    }
+
+    /* Asymmetric Editorial Promo Row (Orange Card + White Card) */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+    }
+
+    .editorial-orange {
+      background: linear-gradient(125deg, #F97316 0%, #EA580C 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+    }
+
+    .editorial-orange img {
+      width: 155px;
+      height: 155px;
+      border-radius: 16px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .editorial-white {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .editorial-white img {
+      width: 140px;
+      height: 140px;
+      border-radius: 16px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* Catalog Toolbar & Tabs */
     .section-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
-
     .section-title {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.01em;
     }
-
     .section-sub {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    .pet-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .pet-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: right;
-    }
-
-    .pet-card:hover,
-    .pet-card.active {
-      border-color: var(--accent);
-      background: var(--surface-alt);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .pet-thumb {
-      width: 72px;
-      height: 72px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--surface);
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-    }
-
-    .pet-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .pet-card-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .pet-card-count {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    /* Catalog Toolbar */
     .toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .tabs {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .tab-btn {
@@ -600,14 +653,14 @@
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.2s;
     }
-
     .tab-btn:hover {
       border-color: var(--text);
       color: var(--text);
     }
-
     .tab-btn.active {
       background: var(--text);
       border-color: var(--text);
@@ -619,7 +672,6 @@
       align-items: center;
       gap: 12px;
     }
-
     .select-input {
       height: 38px;
       border-radius: 10px;
@@ -630,7 +682,6 @@
       outline: none;
       cursor: pointer;
     }
-
     .check-label {
       display: inline-flex;
       align-items: center;
@@ -650,7 +701,7 @@
     .product-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
 
     .product-card {
@@ -660,13 +711,11 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-
     .product-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
-      border-color: rgba(234, 88, 12, 0.25);
     }
 
     .product-media {
@@ -676,73 +725,62 @@
       overflow: hidden;
       cursor: pointer;
     }
-
     .product-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.35s ease;
     }
-
     .product-card:hover .product-media img {
       transform: scale(1.04);
     }
 
     .product-status {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       padding: 4px 10px;
       border-radius: 8px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       background: var(--accent);
       color: #FFFFFF;
     }
-
     .product-status.out {
       background: #27272A;
-      color: #FFFFFF;
     }
 
     .wish-btn {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 10px;
+      left: 10px;
       width: 34px;
       height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       display: grid;
       place-items: center;
       cursor: pointer;
       color: var(--muted);
-      transition: all 0.2s;
     }
-
-    .wish-btn:hover,
     .wish-btn.active {
       color: var(--danger);
-      border-color: rgba(220, 38, 38, 0.25);
     }
 
     .product-body {
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 8px;
+      gap: 6px;
     }
-
     .product-meta {
       font-size: 12px;
       color: var(--subtle);
-      font-weight: 500;
     }
-
     .product-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       line-height: 1.5;
       color: var(--text);
@@ -752,35 +790,29 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
     .product-footer {
       margin-top: auto;
       padding-top: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-
     .price-wrap {
       display: flex;
       flex-direction: column;
     }
-
     .price-old {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--subtle);
       text-decoration: line-through;
     }
-
     .price-now {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
-      color: var(--text);
     }
-
     .price-unit {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       color: var(--muted);
     }
@@ -795,37 +827,72 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s;
       white-space: nowrap;
     }
-
     .add-btn:hover:not(:disabled) {
       background: var(--accent-hover);
     }
-
     .add-btn:disabled {
       background: #E4E4E7;
       color: #71717A;
       cursor: not-allowed;
     }
 
-    /* Ration Calculator Widget */
+    /* Bottom Dual-Color Split Banner (Orange + Teal, inspired by reference) */
+    .split-banner {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: var(--shadow-md);
+    }
+
+    .split-orange {
+      background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+      color: #FFFFFF;
+      padding: 36px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .split-teal {
+      background: var(--teal);
+      color: #FFFFFF;
+      padding: 36px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .split-teal img {
+      width: 150px;
+      height: 150px;
+      border-radius: 18px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Ration Calculator */
     .calc-box {
-      background: var(--surface);
+      background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 36px;
+      padding: 32px;
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
-      gap: 36px;
+      gap: 32px;
       align-items: center;
     }
 
     .calc-form {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 20px;
+      gap: 14px;
+      margin-top: 18px;
     }
 
     .field {
@@ -833,13 +900,11 @@
       flex-direction: column;
       gap: 6px;
     }
-
     .field label {
       font-size: 12.5px;
       font-weight: 700;
       color: var(--muted);
     }
-
     .field select,
     .field input[type="number"],
     .field input[type="text"],
@@ -847,141 +912,109 @@
       height: 44px;
       border-radius: 11px;
       border: 1px solid var(--border-strong);
-      background: #FFFFFF;
+      background: var(--bg);
       padding: 0 14px;
-      font-size: 13.5px;
+      font-size: 14px;
       outline: none;
     }
-
     .field select:focus,
     .field input:focus {
       border-color: var(--accent);
+      background: #FFFFFF;
     }
 
     .calc-result {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      border: 1px solid rgba(234, 88, 12, 0.16);
       border-radius: var(--radius-md);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
+      padding: 24px;
     }
-
     .calc-grams {
       font-size: 32px;
       font-weight: 800;
       color: var(--accent);
       line-height: 1.2;
-      margin: 8px 0 4px;
+      margin: 6px 0 4px;
     }
-
     .calc-rec {
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(24, 24, 27, 0.08);
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
-
     .calc-rec img {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 12px;
       object-fit: cover;
-      background: #F7F5F2;
       flex-shrink: 0;
-    }
-
-    /* Brands Strip */
-    .brands-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      padding: 28px 32px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
-
-    .brand-item {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--subtle);
-      transition: color 0.2s;
-    }
-    .brand-item:hover {
-      color: var(--accent);
     }
 
     /* Footer */
     .footer {
-      margin-top: 56px;
+      margin-top: 40px;
       background: #18181B;
       color: #E4E4E7;
-      padding: 48px 0 28px;
+      padding: 44px 0 28px;
     }
-
     .footer-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 36px;
-      padding-bottom: 32px;
+      gap: 32px;
+      padding-bottom: 28px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-
     .footer-title {
       font-size: 18px;
       font-weight: 800;
       color: #FFFFFF;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-
     .footer-text {
       font-size: 13.5px;
       color: #A1A1AA;
       line-height: 1.8;
-      max-width: 380px;
     }
-
     .footer-heading {
       font-size: 14px;
       font-weight: 700;
       color: #FFFFFF;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-
     .footer-links {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       font-size: 13.5px;
       color: #A1A1AA;
     }
-
     .footer-links a:hover {
-      color: var(--accent);
+      color: #FB923C;
     }
-
     .footer-bottom {
-      padding-top: 22px;
+      padding-top: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       font-size: 12.5px;
       color: #71717A;
+    }
+
+    /* Sticky Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      display: none;
     }
 
     /* Drawers & Modals */
     .scrim {
       position: fixed;
       inset: 0;
-      background: rgba(24, 24, 27, 0.45);
+      background: rgba(24, 24, 27, 0.48);
       backdrop-filter: blur(3px);
       z-index: 60;
       opacity: 0;
@@ -1012,21 +1045,19 @@
     }
 
     .drawer-head {
-      padding: 20px 24px;
+      padding: 18px 22px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-
     .drawer-title {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
     }
-
     .close-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: #FFFFFF;
@@ -1035,18 +1066,16 @@
       place-items: center;
       font-size: 16px;
     }
-
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 20px 24px;
+      padding: 18px 22px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
-
     .drawer-foot {
-      padding: 20px 24px;
+      padding: 18px 22px;
       border-top: 1px solid var(--border);
       background: var(--bg);
     }
@@ -1072,13 +1101,13 @@
 
     .cart-item {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
     .cart-item img {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 12px;
       object-fit: cover;
       background: #F7F5F2;
@@ -1093,11 +1122,11 @@
       align-items: center;
       border: 1px solid var(--border-strong);
       border-radius: 8px;
-      height: 30px;
+      height: 32px;
       overflow: hidden;
     }
     .qty-box button {
-      width: 28px;
+      width: 30px;
       height: 100%;
       border: none;
       background: #FFFFFF;
@@ -1126,18 +1155,17 @@
     .modal-card {
       background: #FFFFFF;
       border-radius: var(--radius-lg);
-      width: min(760px, 100%);
+      width: min(740px, 100%);
       max-height: 90vh;
       overflow-y: auto;
       box-shadow: var(--shadow-md);
       position: relative;
-      padding: 28px;
+      padding: 26px;
     }
-
     .qv-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
-      gap: 28px;
+      gap: 24px;
       align-items: start;
     }
     .qv-img {
@@ -1151,15 +1179,14 @@
       height: 100%;
       object-fit: cover;
     }
-
     .variant-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 14px 0 20px;
+      margin: 12px 0 18px;
     }
     .variant-btn {
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: #FFFFFF;
@@ -1175,41 +1202,40 @@
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 84px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #18181B;
       color: #FFFFFF;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 12px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       z-index: 100;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
+      white-space: nowrap;
     }
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Tablet Breakpoint */
     @media (max-width: 1024px) {
-      .hero-banner,
-      .calc-box,
-      .promo-grid {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .editorial-grid,
+      .split-banner,
+      .calc-box {
         grid-template-columns: 1fr;
       }
-      .calc-box {
-        padding: 28px;
+      .quick-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
-      .hero-media-full {
-        min-height: 280px;
-      }
-      .hero-content {
-        padding: 32px 24px;
-      }
-      .pet-grid,
       .product-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1218,23 +1244,93 @@
       }
     }
 
-    @media (max-width: 680px) {
+    /* Mobile-First Ergonomic & Thumb-Friendly Standard (< 720px) */
+    @media (max-width: 720px) {
+      body {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom));
+      }
+      .container {
+        padding: 0 16px;
+      }
+      .topbar {
+        display: none;
+      }
       .header-inner {
         flex-wrap: wrap;
         height: auto;
         padding: 12px 0;
+        gap: 10px;
       }
       .search-box {
         order: 3;
         max-width: 100%;
         width: 100%;
       }
+      .search-box input {
+        height: 44px;
+        font-size: 16px; /* Prevents iOS auto-zoom */
+      }
       .icon-btn span.btn-label {
         display: none;
       }
-      .qv-grid,
-      .calc-form {
+      .hero-shell {
+        padding-bottom: 44px;
+      }
+      .hero-grid {
+        padding: 20px 0 8px;
+        gap: 20px;
+      }
+      .hero-cta .btn {
+        flex: 1;
+        min-height: 48px;
+      }
+      .quick-strip-card {
+        padding: 16px 14px;
+        border-radius: 18px;
+      }
+      /* Smooth horizontal snap carousel on mobile for effortless thumb swipe */
+      .quick-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .quick-grid::-webkit-scrollbar {
+        display: none;
+      }
+      .quick-item {
+        min-width: 132px;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+      }
+      .slim-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .editorial-orange,
+      .editorial-white {
+        padding: 20px;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+      .editorial-orange img,
+      .editorial-white img {
+        width: 100%;
+        height: 170px;
+      }
+      .split-orange,
+      .split-teal {
+        padding: 24px 20px;
+      }
+      .split-teal {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .split-teal img {
+        width: 100%;
+        height: 160px;
       }
       .product-grid {
         gap: 12px;
@@ -1245,6 +1341,100 @@
       .product-footer {
         flex-direction: column;
         align-items: stretch;
+        gap: 8px;
+      }
+      .add-btn {
+        width: 100%;
+        height: 42px;
+      }
+      .calc-box {
+        padding: 20px;
+        gap: 20px;
+      }
+      .calc-form {
+        grid-template-columns: 1fr;
+      }
+      .field select,
+      .field input {
+        font-size: 16px;
+        height: 46px;
+      }
+      .qv-grid {
+        grid-template-columns: 1fr;
+      }
+      /* Bottom-sheet ergonomics for mobile drawers & modals */
+      .drawer {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 88vh;
+        border-radius: 22px 22px 0 0;
+        transform: translateY(100%);
+      }
+      .drawer.open {
+        transform: translateY(0);
+      }
+      .modal {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-card {
+        width: 100%;
+        max-height: 90vh;
+        border-radius: 22px 22px 0 0;
+        padding: 22px 18px calc(24px + env(safe-area-inset-bottom));
+      }
+
+      /* Sticky Mobile Bottom Nav Bar */
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border-strong);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.06);
+      }
+      .mbn-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 6px 4px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+      }
+      .mbn-btn.active {
+        color: var(--accent);
+      }
+      .mbn-badge {
+        position: absolute;
+        top: 2px;
+        right: calc(50% - 18px);
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #FFFFFF;
+        font-size: 10px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
       }
     }
   </style>
@@ -1252,154 +1442,168 @@
 <body>
 
   <div class="topbar">
-    <span class="topbar-dot"></span>
-    <span>ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان • ضمانت اصالت و تاریخ انقضای معتبر</span>
+    <div class="container topbar-inner">
+      <div class="topbar-msg">
+        <span class="topbar-dot"></span>
+        <span>ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان • تضمین اصالت و تاریخ انقضا</span>
+      </div>
+      <div>پشتیبانی و مشاوره تغذیه همه‌روزه</div>
+    </div>
   </div>
 
-  <header class="header">
-    <div class="container header-inner">
-      <a href="#" class="brand">
-        <div class="brand-logo" id="brandLogoBox">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/>
-            <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
+  <div class="hero-shell">
+    <header class="header">
+      <div class="container header-inner">
+        <a href="#" class="brand">
+          <div class="brand-logo" id="brandLogoBox">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/>
+              <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title" id="shopNameEl">پت‌شاپ نارنجی</div>
+            <div class="brand-sub" id="shopTaglineEl">تغذیه تخصصی و لوازم سگ و گربه</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="منوی اصلی">
+          <a href="#catalog">فروشگاه</a>
+          <a href="#ration-calc">محاسبه‌گر جیره</a>
+          <a href="#promo-banners">تخفیف‌ها</a>
+        </nav>
+
+        <div class="search-box">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
+          <input type="search" id="searchInput" placeholder="جستجوی غذای خشک، باکس، خاک گربه...">
         </div>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="openCustomizerBtn" title="شخصی‌سازی نام و لینک دمو">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span class="btn-label">شخصی‌سازی</span>
+          </button>
+          <button type="button" class="icon-btn" id="openWishBtn" title="علاقه‌مندی‌ها">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span class="badge-count" id="wishCountEl">۰</span>
+          </button>
+          <button type="button" class="icon-btn primary" id="openCartBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="btn-label">سبد خرید</span>
+            <span class="badge-count" id="cartCountEl">۰</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="container">
+      <div class="hero-grid">
         <div>
-          <div class="brand-title" id="shopNameEl">پت‌شاپ نارنجی</div>
-          <div class="brand-sub" id="shopTaglineEl">تغذیه تخصصی و لوازم نگهداری سگ و گربه</div>
+          <h1 class="hero-title">تغذیه سالم برای <span class="highlight">همراهان وفادار</span> شما</h1>
+          <p class="hero-desc">مجموعه کامل غذای خشک اورجینال، مکمل‌های تقویتی، باکس حمل و لوازم بهداشتی سگ و گربه با ارسال اکسپرس در همان روز.</p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-accent">مشاهده محصولات</a>
+            <a href="#ration-calc" class="btn btn-ghost-light">محاسبه‌گر جیره</a>
+          </div>
+          <div class="hero-trust">
+            <span>✓ ضمانت اصالت کالا</span>
+            <span>✓ ارسال ۳ ساعته تهران</span>
+            <span>✓ مشاوره دامپزشکی</span>
+          </div>
         </div>
-      </a>
-
-      <div class="search-box">
-        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-        </svg>
-        <input type="search" id="searchInput" placeholder="جستجوی غذای خشک، باکس حمل، خاک گربه یا برند...">
+        <div class="hero-visual">
+          <img src="./images/hero-v2.webp" alt="سگ و گربه خانگی در فروشگاه تخصصی پت" width="1376" height="768" fetchpriority="high">
+        </div>
       </div>
-
-      <div class="header-actions">
-        <button type="button" class="icon-btn" id="openCustomizerBtn" title="شخصی‌سازی نام و لینک دمو">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          <span class="btn-label">شخصی‌سازی</span>
-        </button>
-        <button type="button" class="icon-btn" id="openWishBtn" title="علاقه‌مندی‌ها">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-          <span class="badge-count" id="wishCountEl">۰</span>
-        </button>
-        <button type="button" class="icon-btn primary" id="openCartBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-          <span class="btn-label">سبد خرید</span>
-          <span class="badge-count" id="cartCountEl">۰</span>
-        </button>
-      </div>
-    </div>
-  </header>
+    </section>
+  </div>
 
   <main>
-    <!-- Hero Banner -->
-    <section class="hero">
+    <!-- 5-Item Featured Strip -->
+    <section class="quick-strip-wrap">
       <div class="container">
-        <div class="hero-banner">
-          <div class="hero-content">
-            <span class="hero-eyebrow" id="heroEyebrow">فروشگاه تخصصی حیوانات خانگی</span>
-            <h1 class="hero-title">تغذیه سالم و لوازم استاندارد برای همراهان وفادار شما</h1>
-            <p class="hero-desc">از غذای خشک اورجینال و مکمل‌های تقویتی تا باکس حمل و جای خواب ارتوپدیک؛ همه با تاریخ انقضای معتبر و ارسال اکسپرس در همان روز.</p>
-            <div class="hero-cta">
-              <a href="#catalog" class="btn btn-accent">مشاهده محصولات</a>
-              <a href="#ration-calc" class="btn btn-outline">محاسبه‌گر جیره غذایی</a>
-            </div>
-            <div class="hero-trust">
-              <span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
-                ضمانت اصالت و بچ‌کد
-              </span>
-              <span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
-                ارسال ۳ ساعته تهران
-              </span>
-              <span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
-                مشاوره تغذیه رایگان
-              </span>
-            </div>
+        <div class="quick-strip-card">
+          <div class="quick-strip-head">
+            <h2 class="quick-strip-title">دسترسی سریع به نیازهای پت</h2>
+            <a href="#catalog" style="font-size:13px; font-weight:700; color:var(--accent);">مشاهده همه ←</a>
           </div>
-          <div class="hero-media-full">
-            <img src="./images/hero-v2.webp" alt="سگ گلدن رتریور و گربه خانگی در فروشگاه تخصصی پت" class="hero-bg" width="1376" height="768" fetchpriority="high">
+          <div class="quick-grid" id="petGrid">
+            <button type="button" class="quick-item active" data-pet="all">
+              <img src="./images/hero.webp" alt="همه محصولات" width="168" height="168">
+              <div class="quick-item-title">همه حیوانات</div>
+              <span class="quick-item-cta">نمایش همه</span>
+            </button>
+            <button type="button" class="quick-item" data-pet="dog">
+              <img src="./images/cat-dog.webp" alt="محصولات سگ" width="168" height="168">
+              <div class="quick-item-title">سگ‌ها</div>
+              <span class="quick-item-cta">غذا و قلاده</span>
+            </button>
+            <button type="button" class="quick-item" data-pet="cat">
+              <img src="./images/cat-cat.webp" alt="محصولات گربه" width="168" height="168">
+              <div class="quick-item-title">گربه‌ها</div>
+              <span class="quick-item-cta">غذا و خاک</span>
+            </button>
+            <button type="button" class="quick-item" data-pet="small" data-cat-jump="gear">
+              <img src="./images/carrier.webp" alt="باکس حمل و سفر" width="168" height="168">
+              <div class="quick-item-title">باکس و سفر</div>
+              <span class="quick-item-cta">مشاهده</span>
+            </button>
+            <button type="button" class="quick-item" data-pet="all" data-cat-jump="supplement">
+              <img src="./images/cat-bird.webp" alt="مکمل و پرندگان" width="168" height="168">
+              <div class="quick-item-title">مکمل و تشویقی</div>
+              <span class="quick-item-cta">تخفیف‌دار</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pet Type Filter -->
+    <!-- Two Slim Contrast Strips -->
     <section class="section">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">انتخاب بر اساس حیوان خانگی</h2>
-            <p class="section-sub">محصولات متناسب با نیاز هر حیوان را سریع‌تر پیدا کنید</p>
+        <div class="slim-grid">
+          <div class="slim-banner teal">
+            <div>
+              <div class="slim-title">ارسال اکسپرس ۳ ساعته در تهران</div>
+              <div class="slim-sub">بسته‌بندی ایمن و ارسال روزانه به تمام شهرستان‌ها</div>
+            </div>
+            <img src="./images/cat-dog.webp" alt="ارسال سریع لوازم سگ" width="116" height="116">
           </div>
-        </div>
-        <div class="pet-grid" id="petGrid">
-          <button type="button" class="pet-card active" data-pet="all">
-            <div class="pet-thumb">
-              <img src="./images/hero.webp" alt="همه حیوانات خانگی" width="144" height="144">
-            </div>
+          <div class="slim-banner light">
             <div>
-              <div class="pet-card-title">همه حیوانات</div>
-              <div class="pet-card-count">۸ محصول منتخب</div>
+              <div class="slim-title">ضمانت اصالت و بچ‌کد معتبر</div>
+              <div class="slim-sub">تضمین تاریخ انقضا روی تمام برندهای رویال کنین و جوسرا</div>
             </div>
-          </button>
-          <button type="button" class="pet-card" data-pet="dog">
-            <div class="pet-thumb">
-              <img src="./images/cat-dog.webp" alt="سگ‌ها" width="144" height="144">
-            </div>
-            <div>
-              <div class="pet-card-title">سگ‌ها</div>
-              <div class="pet-card-count">غذا، قلاده و تشویقی</div>
-            </div>
-          </button>
-          <button type="button" class="pet-card" data-pet="cat">
-            <div class="pet-thumb">
-              <img src="./images/cat-cat.webp" alt="گربه‌ها" width="144" height="144">
-            </div>
-            <div>
-              <div class="pet-card-title">گربه‌ها</div>
-              <div class="pet-card-count">غذای خشک، خاک و مکمل</div>
-            </div>
-          </button>
-          <button type="button" class="pet-card" data-pet="small">
-            <div class="pet-thumb">
-              <img src="./images/cat-bird.webp" alt="پرندگان و لوازم مشترک" width="144" height="144">
-            </div>
-            <div>
-              <div class="pet-card-title">لوازم مشترک و سفر</div>
-              <div class="pet-card-count">باکس، جای خواب و بهداشت</div>
-            </div>
-          </button>
+            <img src="./images/cat-cat.webp" alt="ضمانت اصالت غذای گربه" width="116" height="116">
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Editorial Promo Banners -->
-    <section class="section" style="padding-top: 8px;">
+    <!-- Two Asymmetric Editorial Promo Cards -->
+    <section class="section" id="promo-banners" style="padding-top: 0;">
       <div class="container">
-        <div class="promo-grid">
-          <div class="promo-card">
-            <img src="./images/banner-cat.webp" alt="آرامش و استراحت گربه‌ها" width="1200" height="670">
-            <div class="promo-overlay">
-              <div class="promo-kicker">کالکشن ویژه گربه‌ها</div>
-              <h3 class="promo-title">جای خواب ارتوپدیک و لوازم بهداشتی بدون بو</h3>
-              <button type="button" class="promo-btn" data-pet="cat">مشاهده محصولات گربه</button>
+        <div class="editorial-grid">
+          <div class="editorial-orange">
+            <div>
+              <div style="font-size:12px; font-weight:700; opacity:0.9; margin-bottom:6px;">مشاوره هوشمند تغذیه</div>
+              <h3 style="font-size:20px; font-weight:800; line-height:1.4; margin-bottom:10px;">نمی‌دانید روزی چند گرم غذا بدهید؟</h3>
+              <p style="font-size:13px; opacity:0.92; margin-bottom:16px;">وزن و سن پت خود را وارد کنید تا جیره دقیق روزانه را حساب کنیم.</p>
+              <a href="#ration-calc" class="btn" style="background:#FFFFFF; color:var(--accent); height:40px; padding:0 18px;">محاسبه جیره روزانه</a>
             </div>
+            <img src="./images/hero.webp" alt="سگ و گربه خانگی" width="310" height="310">
           </div>
-          <div class="promo-card">
-            <img src="./images/hero.webp" alt="تغذیه علمی و بدون غلات سگ و گربه" width="1200" height="670">
-            <div class="promo-overlay">
-              <div class="promo-kicker">مشاوره و جیره دقیق</div>
-              <h3 class="promo-title">انتخاب غذای خشک متناسب با وزن و سن پت شما</h3>
-              <a href="#ration-calc" class="promo-btn">محاسبه جیره روزانه</a>
+          <div class="editorial-white">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--accent); margin-bottom:6px;">راحتی در خانه</div>
+              <h3 style="font-size:20px; font-weight:800; line-height:1.4; margin-bottom:10px;">جای خواب ارتوپدیک و لوازم بهداشتی</h3>
+              <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">الیاف ضدحساسیت با روکش قابل شستشو و توالت مسقف بوگیر.</p>
+              <button type="button" class="btn btn-outline" data-cat="gear" style="height:40px; padding:0 18px;">خرید لوازم نگهداری</button>
             </div>
+            <img src="./images/pet-bed.webp" alt="جای خواب ارتوپدیک پت" width="280" height="280">
           </div>
         </div>
       </div>
@@ -1410,7 +1614,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">محصولات پرفروش و منتخب</h2>
+            <h2 class="section-title">محصولات فروشگاه</h2>
             <p class="section-sub" id="catalogCountText">نمایش ۸ کالا با ضمانت اصالت</p>
           </div>
         </div>
@@ -1428,7 +1632,7 @@
           <div class="toolbar-controls">
             <label class="check-label">
               <input type="checkbox" id="inStockOnly">
-              فقط کالاهای موجود
+              فقط موجودها
             </label>
             <select class="select-input" id="sortSelect" aria-label="مرتب‌سازی">
               <option value="popular">پرفروش‌ترین</option>
@@ -1486,23 +1690,32 @@
             <div style="font-size:13px; color:var(--muted); font-weight:600;">مقدار پیشنهادی غذای خشک در روز</div>
             <div class="calc-grams" id="calcGramsOut">۱۹۰ گرم</div>
             <div style="font-size:13px; color:var(--subtle);" id="calcMealsOut">تقسیم در ۲ وعده (صبح و عصر) همراه با آب تازه</div>
-
             <div class="calc-rec" id="calcRecProduct"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Trusted Brands -->
+    <!-- Bottom Dual-Color Split Banner -->
     <section class="section">
       <div class="container">
-        <div class="brands-strip">
-          <span class="brand-item">ROYAL CANIN</span>
-          <span class="brand-item">JOSERA</span>
-          <span class="brand-item">REFLEX PLUS</span>
-          <span class="brand-item">HILL'S SCIENCE</span>
-          <span class="brand-item">GIMCAT</span>
-          <span class="brand-item">TRIXIE</span>
+        <div class="split-banner">
+          <div class="split-orange">
+            <div style="font-size:13px; font-weight:700; opacity:0.9;">پیشنهاد ویژه اولین خرید</div>
+            <div style="font-size:28px; font-weight:800; line-height:1.2;">۱۰٪ تخفیف با کد PET10</div>
+            <p style="font-size:13.5px; opacity:0.92; margin-bottom:8px;">قابل استفاده در سبد خرید برای تمام محصولات غذایی و لوازم نگهداری + ارسال رایگان بالای ۲ میلیون تومان.</p>
+            <div>
+              <button type="button" class="btn" id="copyPromoBannerBtn" style="background:#FFFFFF; color:var(--accent); height:42px;">کپی کد تخفیف PET10</button>
+            </div>
+          </div>
+          <div class="split-teal">
+            <div>
+              <div style="font-size:13px; font-weight:700; color:#FDBA74; margin-bottom:6px;">آرامش و سرگرمی</div>
+              <h3 style="font-size:21px; font-weight:800; line-height:1.4; margin-bottom:10px;">مجموعه اسباب‌بازی فکری و لوازم بهداشتی</h3>
+              <button type="button" class="btn btn-accent" data-cat="toy" style="height:42px;">مشاهده اسباب‌بازی‌ها</button>
+            </div>
+            <img src="./images/banner-cat.webp" alt="گربه روی جای خواب مدرن" width="300" height="300">
+          </div>
         </div>
       </div>
     </section>
@@ -1513,7 +1726,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-title" id="footerNameEl">پت‌شاپ نارنجی</div>
-          <p class="footer-text" id="footerDescEl">فروشگاه آنلاین تخصصی غذای خشک، مکمل، لوازم بهداشتی و تجهیزات نگهداری حیوانات خانگی با ضمانت اصالت و ارسال سریع به سراسر ایران.</p>
+          <p class="footer-text">فروشگاه آنلاین تخصصی غذای خشک، مکمل، لوازم بهداشتی و تجهیزات نگهداری حیوانات خانگی با ضمانت اصالت و ارسال سریع به سراسر ایران.</p>
         </div>
         <div>
           <div class="footer-heading">دسترسی سریع</div>
@@ -1533,16 +1746,36 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>نسخه نمایشی فروشگاه آنلاین پت‌شاپ — طراحی شده با تمرکز بر سرعت و تجربه کاربری</span>
-        <span id="footerCredit">Scail Studio Demo</span>
+        <span>نسخه نمایشی فروشگاه آنلاین پت‌شاپ — بهینه‌شده برای موبایل و دسکتاپ</span>
+        <span>Scail Studio Demo</span>
       </div>
     </div>
   </footer>
 
-  <!-- Scrim -->
+  <!-- Sticky Mobile Bottom Navigation (Ergonomic Thumb Zone) -->
+  <nav class="mobile-bottom-nav" aria-label="ناوبری موبایل">
+    <button type="button" class="mbn-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>خانه</span>
+    </button>
+    <button type="button" class="mbn-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span>محصولات</span>
+    </button>
+    <button type="button" class="mbn-btn" onclick="document.getElementById('ration-calc').scrollIntoView({behavior:'smooth'})">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="16" y1="14" y2="14"/></svg>
+      <span>جیره غذا</span>
+    </button>
+    <button type="button" class="mbn-btn" id="mbnCartBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+      <span>سبد خرید</span>
+      <span class="mbn-badge" id="mbnCartCount">۰</span>
+    </button>
+  </nav>
+
   <div class="scrim" id="scrim"></div>
 
-  <!-- Cart Drawer -->
+  <!-- Cart Drawer / Mobile Bottom Sheet -->
   <aside class="drawer" id="cartDrawer" aria-label="سبد خرید">
     <div class="drawer-head">
       <div class="drawer-title">سبد خرید شما</div>
@@ -1559,8 +1792,8 @@
     </div>
     <div class="drawer-foot">
       <div style="display:flex; gap:8px; margin-bottom:14px;">
-        <input type="text" id="promoInput" placeholder="کد تخفیف (مثلاً PET10)" style="flex:1; height:40px; border-radius:10px; border:1px solid var(--border-strong); padding:0 12px; font-size:13px;">
-        <button type="button" class="btn btn-outline" id="applyPromoBtn" style="height:40px; padding:0 14px; font-size:12.5px;">اعمال</button>
+        <input type="text" id="promoInput" placeholder="کد تخفیف (مثلاً PET10)" style="flex:1; height:42px; border-radius:10px; border:1px solid var(--border-strong); padding:0 12px; font-size:14px;">
+        <button type="button" class="btn btn-outline" id="applyPromoBtn" style="height:42px; padding:0 16px; font-size:13px;">اعمال</button>
       </div>
       <div style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px;">
         <span style="color:var(--muted);">جمع کالاها</span>
@@ -1627,7 +1860,7 @@
   <!-- Quick View Modal -->
   <div class="modal" id="qvModal" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <button type="button" class="close-btn" id="closeQvBtn" style="position:absolute; top:18px; left:18px;" aria-label="بستن">✕</button>
+      <button type="button" class="close-btn" id="closeQvBtn" style="position:absolute; top:16px; left:16px;" aria-label="بستن">✕</button>
       <div class="qv-grid" id="qvBody"></div>
     </div>
   </div>
@@ -1635,10 +1868,10 @@
   <!-- Checkout Modal -->
   <div class="modal" id="checkoutModal" role="dialog" aria-modal="true">
     <div class="modal-card" style="max-width:560px;">
-      <button type="button" class="close-btn" id="closeCheckoutBtn" style="position:absolute; top:18px; left:18px;" aria-label="بستن">✕</button>
+      <button type="button" class="close-btn" id="closeCheckoutBtn" style="position:absolute; top:16px; left:16px;" aria-label="بستن">✕</button>
       <div id="checkoutContent">
-        <h3 style="font-size:20px; font-weight:800; margin-bottom:6px;">تکمیل اطلاعات ارسال</h3>
-        <p style="font-size:13.5px; color:var(--muted); margin-bottom:20px;">اطلاعات گیرنده را وارد کنید تا سفارش شما ثبت شود.</p>
+        <h3 style="font-size:19px; font-weight:800; margin-bottom:6px;">تکمیل اطلاعات ارسال</h3>
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">اطلاعات گیرنده را وارد کنید تا سفارش شما ثبت شود.</p>
         <form id="checkoutForm" style="display:flex; flex-direction:column; gap:14px;">
           <div class="field">
             <label for="coName">نام و نام خانوادگی</label>
@@ -1673,7 +1906,7 @@
       const CFG = {
         shop: {
           name: 'پت‌شاپ نارنجی',
-          tagline: 'تغذیه تخصصی و لوازم نگهداری سگ و گربه',
+          tagline: 'تغذیه تخصصی و لوازم سگ و گربه',
           instagram: 'scailstudio.ir',
           whatsapp: '989120000000',
           logo: '',
@@ -1868,7 +2101,6 @@
         $('shopNameEl').textContent = CFG.shop.name;
         $('shopTaglineEl').textContent = CFG.shop.tagline;
         $('footerNameEl').textContent = CFG.shop.name;
-        $('heroEyebrow').textContent = `فروشگاه تخصصی ${CFG.shop.name}`;
         $('footerInstaLink').href = `https://instagram.com/${CFG.shop.instagram.replace('@', '')}`;
         $('footerInstaLink').textContent = `@${CFG.shop.instagram.replace('@', '')}`;
         $('footerWaLink').href = `https://wa.me/${CFG.shop.whatsapp}`;
@@ -1910,8 +2142,8 @@
 
         if (!list.length) {
           $('productGrid').innerHTML = `
-            <div style="grid-column:1/-1; text-align:center; padding:48px 20px; background:#fff; border:1px solid var(--border); border-radius:16px;">
-              <p style="font-size:16px; font-weight:700; margin-bottom:8px;">محصولی با این فیلتر پیدا نشد</p>
+            <div style="grid-column:1/-1; text-align:center; padding:44px 20px; background:#fff; border:1px solid var(--border); border-radius:16px;">
+              <p style="font-size:15.5px; font-weight:700; margin-bottom:10px;">محصولی با این فیلتر پیدا نشد</p>
               <button type="button" class="btn btn-outline" id="resetFiltersBtn">نمایش همه محصولات</button>
             </div>`;
           const rb = $('resetFiltersBtn');
@@ -1954,8 +2186,8 @@
       }
 
       function syncFilterUI() {
-        document.querySelectorAll('#petGrid .pet-card').forEach((b) => {
-          b.classList.toggle('active', b.dataset.pet === state.pet);
+        document.querySelectorAll('#petGrid .quick-item').forEach((b) => {
+          b.classList.toggle('active', b.dataset.pet === state.pet && !b.dataset.catJump);
         });
         document.querySelectorAll('#catTabs .tab-btn').forEach((b) => {
           b.classList.toggle('active', b.dataset.cat === state.cat);
@@ -1981,6 +2213,7 @@
       function renderCart() {
         const count = state.cart.reduce((s, i) => s + i.qty, 0);
         $('cartCountEl').textContent = toFa(count);
+        $('mbnCartCount').textContent = toFa(count);
         $('wishCountEl').textContent = toFa(state.wishlist.size);
 
         const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
@@ -2001,7 +2234,7 @@
         $('openCheckoutBtn').disabled = state.cart.length === 0;
 
         if (!state.cart.length) {
-          $('cartItemsList').innerHTML = `<p style="text-align:center; color:var(--muted); padding:32px 0;">سبد خرید شما در حال حاضر خالی است.</p>`;
+          $('cartItemsList').innerHTML = `<p style="text-align:center; color:var(--muted); padding:28px 0;">سبد خرید شما در حال حاضر خالی است.</p>`;
           return;
         }
 
@@ -2027,7 +2260,7 @@
       function renderWishlist() {
         const items = PRODUCTS.filter((p) => state.wishlist.has(p.id));
         if (!items.length) {
-          $('wishItemsList').innerHTML = `<p style="text-align:center; color:var(--muted); padding:32px 0;">هنوز محصولی را به علاقه‌مندی‌ها اضافه نکرده‌اید.</p>`;
+          $('wishItemsList').innerHTML = `<p style="text-align:center; color:var(--muted); padding:28px 0;">هنوز محصولی را به علاقه‌مندی‌ها اضافه نکرده‌اید.</p>`;
           return;
         }
         $('wishItemsList').innerHTML = items.map((p) => {
@@ -2078,15 +2311,15 @@
             <div class="qv-img"><img src="${p.image}" alt="${p.title}"></div>
             <div>
               <div style="font-size:12.5px; color:var(--accent); font-weight:700; margin-bottom:6px;">${p.brand}</div>
-              <h3 style="font-size:20px; font-weight:800; line-height:1.4; margin-bottom:10px;">${p.title}</h3>
-              <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">${p.specs}</p>
+              <h3 style="font-size:19px; font-weight:800; line-height:1.4; margin-bottom:10px;">${p.title}</h3>
+              <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">${p.specs}</p>
               <div style="font-size:12.5px; font-weight:700; color:var(--muted);">انتخاب وزن / مدل:</div>
               <div class="variant-list">
                 ${p.variants.map((v, i) => `<button type="button" class="variant-btn ${i === selectedVar ? 'active' : ''}" data-var="${i}">${v.label}</button>`).join('')}
               </div>
-              <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:20px;">
-                <span style="font-size:24px; font-weight:800; color:var(--text);">${toFa(now)} تومان</span>
-                ${old ? `<span style="font-size:14px; color:var(--subtle); text-decoration:line-through;">${toFa(old)}</span>` : ''}
+              <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:18px;">
+                <span style="font-size:23px; font-weight:800; color:var(--text);">${toFa(now)} تومان</span>
+                ${old ? `<span style="font-size:13.5px; color:var(--subtle); text-decoration:line-through;">${toFa(old)}</span>` : ''}
               </div>
               <button type="button" class="btn btn-accent" id="qvAddBtn" style="width:100%;" ${!p.inStock ? 'disabled' : ''}>
                 ${p.inStock ? 'افزودن به سبد خرید' : 'در حال حاضر ناموجود'}
@@ -2130,15 +2363,15 @@
             <div style="font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${rec.title}</div>
             <div style="font-size:12.5px; color:var(--muted);">${toFa(now)} تومان</div>
           </div>
-          <button type="button" class="add-btn" data-add="${rec.id}">افزودن</button>
+          <button type="button" class="add-btn" style="width:auto;" data-add="${rec.id}">افزودن</button>
         `;
       }
 
-      // Event Delegation
       document.addEventListener('click', (e) => {
         const petBtn = e.target.closest('[data-pet]');
         if (petBtn) {
           state.pet = petBtn.dataset.pet;
+          state.cat = petBtn.dataset.catJump || 'all';
           syncFilterUI();
           renderProducts();
           $('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2150,6 +2383,7 @@
           state.cat = catBtn.dataset.cat;
           syncFilterUI();
           renderProducts();
+          $('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
 
@@ -2211,12 +2445,18 @@
       });
 
       $('openCartBtn').onclick = () => openDrawer('cartDrawer');
+      $('mbnCartBtn').onclick = () => openDrawer('cartDrawer');
       $('openWishBtn').onclick = () => openDrawer('wishDrawer');
       $('footerWishLink').onclick = (e) => { e.preventDefault(); openDrawer('wishDrawer'); };
       $('openCustomizerBtn').onclick = () => openDrawer('customizerDrawer');
       $('scrim').onclick = closeAll;
       $('closeQvBtn').onclick = closeAll;
       $('closeCheckoutBtn').onclick = closeAll;
+
+      $('copyPromoBannerBtn').onclick = () => {
+        navigator.clipboard?.writeText('PET10');
+        showToast('کد تخفیف PET10 کپی شد');
+      };
 
       $('applyPromoBtn').onclick = () => {
         const code = $('promoInput').value.trim().toUpperCase();
