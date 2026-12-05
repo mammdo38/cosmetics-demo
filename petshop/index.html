@@ -65,28 +65,27 @@
     }
 
     :root {
-      --bg: #FAF8F5;
-      --surface: #F3EFEA;
-      --surface-warm: #FFF4EB;
+      --bg: #FFFDF9;
+      --surface: #FFF7EE;
+      --surface-warm: #FFEDD5;
       --card: #FFFFFF;
-      --text: #18181B;
-      --muted: #52525B;
-      --subtle: #71717A;
-      --border: #E8E2DA;
-      --border-strong: #D6CEC4;
+      --text: #1C1917;
+      --muted: #57534E;
+      --subtle: #78716C;
+      --border: #F1E5D8;
+      --border-strong: #E4CFC0;
       --accent: #EA580C;
       --accent-hover: #C2410C;
+      --accent-deep: #9A3412;
       --accent-soft: #FFEDD5;
       --accent-text: #9A3412;
-      --teal: #1E4E4A;
-      --teal-dark: #153936;
       --success: #15803D;
       --danger: #DC2626;
       --radius-sm: 10px;
       --radius-md: 16px;
-      --radius-lg: 22px;
-      --shadow-sm: 0 2px 10px rgba(24, 24, 27, 0.04);
-      --shadow-md: 0 14px 36px rgba(24, 24, 27, 0.08);
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 10px rgba(234, 88, 12, 0.05);
+      --shadow-md: 0 14px 36px rgba(154, 52, 18, 0.08);
       --font: 'IRANYekan', system-ui, -apple-system, sans-serif;
     }
 
@@ -133,10 +132,9 @@
 
     /* Top Utility Bar */
     .topbar {
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border);
+      background: #EA580C;
+      color: #FFFFFF;
       font-size: 12px;
-      color: var(--muted);
       padding: 8px 0;
     }
     .topbar-inner {
@@ -149,34 +147,26 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-weight: 500;
+      font-weight: 600;
     }
     .topbar-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--accent);
+      background: #FFEDD5;
       flex-shrink: 0;
     }
 
-    /* Integrated Hero Shell */
-    .hero-shell {
-      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
-      color: #FFFFFF;
-      position: relative;
-      padding-bottom: 58px;
-    }
-
-    /* Sticky Header */
+    /* Clean White & Orange Sticky Header */
     .header {
       position: sticky;
       top: 0;
       z-index: 45;
-      background: rgba(21, 57, 54, 0.96);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
     }
 
     .header-inner {
@@ -184,7 +174,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      height: 72px;
+      height: 74px;
     }
 
     .brand {
@@ -198,12 +188,13 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: var(--accent);
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
       color: #FFFFFF;
       display: grid;
       place-items: center;
       overflow: hidden;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.22);
     }
     .brand-logo img {
       width: 100%;
@@ -215,12 +206,12 @@
       font-size: 17px;
       font-weight: 800;
       line-height: 1.25;
-      color: #FFFFFF;
+      color: var(--text);
     }
 
     .brand-sub {
       font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.74);
+      color: var(--muted);
       line-height: 1.3;
     }
 
@@ -230,10 +221,10 @@
       gap: 22px;
       font-size: 13.5px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.88);
+      color: var(--muted);
     }
     .nav-links a:hover {
-      color: #FDBA74;
+      color: var(--accent);
     }
 
     .search-box {
@@ -244,30 +235,31 @@
 
     .search-box input {
       width: 100%;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
-      padding: 0 38px 0 14px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0 40px 0 14px;
       font-size: 13px;
       outline: none;
-      transition: background 0.2s, border-color 0.2s;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
     .search-box input::placeholder {
-      color: rgba(255, 255, 255, 0.68);
+      color: var(--subtle);
     }
     .search-box input:focus {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: #FDBA74;
+      background: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .search-icon {
       position: absolute;
-      right: 12px;
+      right: 13px;
       top: 50%;
       transform: translateY(-50%);
-      color: rgba(255, 255, 255, 0.72);
+      color: var(--subtle);
       pointer-events: none;
     }
 
@@ -279,12 +271,12 @@
     }
 
     .icon-btn {
-      height: 40px;
+      height: 42px;
       padding: 0 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -294,7 +286,8 @@
       transition: all 0.2s ease;
     }
     .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
+      border-color: var(--accent);
+      background: var(--surface);
     }
     .icon-btn.primary {
       background: var(--accent);
@@ -310,8 +303,8 @@
       height: 19px;
       padding: 0 5px;
       border-radius: 999px;
-      background: #FFFFFF;
-      color: var(--teal-dark);
+      background: var(--accent-soft);
+      color: var(--accent-deep);
       font-size: 11px;
       font-weight: 800;
       display: inline-flex;
@@ -319,43 +312,77 @@
       justify-content: center;
     }
     .icon-btn.primary .badge-count {
+      background: #FFFFFF;
       color: var(--accent);
     }
 
-    /* Hero Content */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 36px;
+    /* Unified Single-Piece Frosted Glass Hero (Pure Orange-Cream Backdrop + Clear Pets) */
+    .hero-wrap {
+      background: #FFF6EC;
+      padding: 20px 0 64px;
+    }
+
+    .hero-banner {
+      position: relative;
+      min-height: 470px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #FDE9D4;
+      border: 1px solid #F7D8B8;
+      display: flex;
       align-items: center;
-      padding: 36px 0 12px;
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Flip horizontally on desktop so the clean cream side is behind RTL text and pets shine clearly on the left */
+      transform: scaleX(-1);
+      object-position: center 45%;
+    }
+
+    .hero-glass {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+      background: rgba(255, 252, 248, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(154, 52, 18, 0.08);
     }
 
     .hero-title {
-      font-size: clamp(27px, 3.6vw, 44px);
+      font-size: clamp(24px, 3.2vw, 38px);
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.32;
       letter-spacing: -0.02em;
-      margin-bottom: 14px;
-      color: #FFFFFF;
+      margin-bottom: 12px;
+      color: var(--text);
     }
     .hero-title .highlight {
-      color: #FB923C;
+      color: var(--accent);
     }
 
     .hero-desc {
-      font-size: 15px;
-      color: rgba(255, 255, 255, 0.84);
-      max-width: 480px;
-      margin-bottom: 24px;
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
       line-height: 1.8;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .btn {
@@ -382,13 +409,14 @@
       transform: translateY(-1px);
     }
 
-    .btn-ghost-light {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.28);
-      color: #FFFFFF;
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: var(--border-strong);
+      color: var(--text);
     }
-    .btn-ghost-light:hover {
-      background: rgba(255, 255, 255, 0.22);
+    .btn-glass:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .btn-outline {
@@ -397,35 +425,22 @@
       color: var(--text);
     }
     .btn-outline:hover {
-      border-color: var(--text);
+      border-color: var(--accent);
       background: var(--surface);
     }
 
     .hero-trust {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.84);
-      font-weight: 500;
-    }
-
-    .hero-visual {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .hero-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--accent-deep);
+      font-weight: 700;
     }
 
     /* Overlapping 5-Item Featured Strip */
     .quick-strip-wrap {
-      margin-top: -36px;
+      margin-top: -38px;
       position: relative;
       z-index: 10;
     }
@@ -459,7 +474,7 @@
     .quick-item {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px 12px;
       text-align: center;
       cursor: pointer;
@@ -473,14 +488,14 @@
     .quick-item:hover,
     .quick-item.active {
       border-color: var(--accent);
-      background: var(--surface-warm);
+      background: var(--surface);
       transform: translateY(-2px);
     }
 
     .quick-item img {
-      width: 84px;
-      height: 84px;
-      border-radius: 12px;
+      width: 86px;
+      height: 86px;
+      border-radius: 14px;
       object-fit: cover;
     }
 
@@ -499,8 +514,9 @@
       color: #FFFFFF;
       margin-top: auto;
     }
-    .quick-item:nth-child(odd) .quick-item-cta {
-      background: var(--teal);
+    .quick-item:nth-child(even) .quick-item-cta {
+      background: var(--accent-soft);
+      color: var(--accent-deep);
     }
 
     /* Sections */
@@ -508,7 +524,7 @@
       padding: 24px 0;
     }
 
-    /* Two Slim Contrast Strips */
+    /* Two Slim Orange-White Contrast Strips */
     .slim-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -524,19 +540,19 @@
       gap: 14px;
       border: 1px solid var(--border);
     }
-    .slim-banner.teal {
-      background: var(--teal);
+    .slim-banner.orange-deep {
+      background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%);
       color: #FFFFFF;
-      border-color: var(--teal);
+      border-color: #C2410C;
     }
     .slim-banner.light {
       background: #FFFFFF;
       color: var(--text);
     }
     .slim-banner img {
-      width: 60px;
-      height: 60px;
-      border-radius: 12px;
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
       object-fit: cover;
       flex-shrink: 0;
     }
@@ -547,10 +563,10 @@
     }
     .slim-sub {
       font-size: 12.5px;
-      opacity: 0.82;
+      opacity: 0.88;
     }
 
-    /* Asymmetric Editorial Promo Row */
+    /* Asymmetric Editorial Promo Row (Orange & White) */
     .editorial-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -558,10 +574,10 @@
     }
 
     .editorial-orange {
-      background: linear-gradient(125deg, #F97316 0%, #EA580C 100%);
+      background: linear-gradient(125deg, #FB923C 0%, #EA580C 100%);
       color: #FFFFFF;
       border-radius: var(--radius-lg);
-      padding: 28px;
+      padding: 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -570,19 +586,19 @@
     }
 
     .editorial-orange img {
-      width: 156px;
-      height: 156px;
+      width: 196px;
+      height: 142px;
       border-radius: 16px;
       object-fit: cover;
       flex-shrink: 0;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 12px 24px rgba(154, 52, 18, 0.25);
     }
 
     .editorial-white {
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 28px;
+      padding: 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -590,8 +606,8 @@
     }
 
     .editorial-white img {
-      width: 150px;
-      height: 150px;
+      width: 190px;
+      height: 142px;
       border-radius: 16px;
       object-fit: cover;
       flex-shrink: 0;
@@ -652,12 +668,12 @@
       transition: all 0.2s;
     }
     .tab-btn:hover {
-      border-color: var(--text);
-      color: var(--text);
+      border-color: var(--accent);
+      color: var(--accent);
     }
     .tab-btn.active {
-      background: var(--text);
-      border-color: var(--text);
+      background: var(--accent);
+      border-color: var(--accent);
       color: #FFFFFF;
     }
 
@@ -741,7 +757,7 @@
       color: #FFFFFF;
     }
     .product-status.out {
-      background: #27272A;
+      background: #44403C;
     }
 
     .wish-btn {
@@ -827,8 +843,8 @@
       background: var(--accent-hover);
     }
     .add-btn:disabled {
-      background: #E4E4E7;
-      color: #71717A;
+      background: #E7E5E4;
+      color: #78716C;
       cursor: not-allowed;
     }
 
@@ -881,8 +897,8 @@
     }
 
     .calc-result {
-      background: var(--surface-warm);
-      border: 1px solid #FCD9BD;
+      background: var(--surface);
+      border: 1px solid #F7D8B8;
       border-radius: var(--radius-md);
       padding: 24px;
     }
@@ -896,7 +912,7 @@
     .calc-rec {
       margin-top: 16px;
       padding-top: 16px;
-      border-top: 1px solid #F3DFCD;
+      border-top: 1px solid #F1DFCE;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -909,7 +925,7 @@
       flex-shrink: 0;
     }
 
-    /* Bottom Dual-Color Split Banner */
+    /* Bottom Dual-Tone Orange Split Banner */
     .split-banner {
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -918,40 +934,40 @@
       box-shadow: var(--shadow-md);
     }
 
-    .split-orange {
+    .split-orange-bright {
       background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
       color: #FFFFFF;
-      padding: 34px 34px;
+      padding: 34px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 10px;
     }
 
-    .split-teal {
-      background: var(--teal);
+    .split-orange-deep {
+      background: linear-gradient(135deg, #C2410C 0%, #9A3412 100%);
       color: #FFFFFF;
-      padding: 34px 34px;
+      padding: 34px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 18px;
     }
 
-    .split-teal img {
-      width: 156px;
-      height: 156px;
+    .split-orange-deep img {
+      width: 154px;
+      height: 154px;
       border-radius: 18px;
       object-fit: cover;
       flex-shrink: 0;
-      border: 2px solid rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.25);
     }
 
     /* Footer */
     .footer {
       margin-top: 40px;
-      background: #18181B;
-      color: #E4E4E7;
+      background: #1C1917;
+      color: #E7E5E4;
       padding: 44px 0 28px;
     }
     .footer-grid {
@@ -969,7 +985,7 @@
     }
     .footer-text {
       font-size: 13.5px;
-      color: #A1A1AA;
+      color: #A8A29E;
       line-height: 1.8;
     }
     .footer-heading {
@@ -984,7 +1000,7 @@
       flex-direction: column;
       gap: 9px;
       font-size: 13.5px;
-      color: #A1A1AA;
+      color: #A8A29E;
     }
     .footer-links a:hover {
       color: #FB923C;
@@ -997,7 +1013,7 @@
       flex-wrap: wrap;
       gap: 10px;
       font-size: 12.5px;
-      color: #71717A;
+      color: #78716C;
     }
 
     /* Sticky Mobile Bottom Navigation */
@@ -1009,7 +1025,7 @@
     .scrim {
       position: fixed;
       inset: 0;
-      background: rgba(24, 24, 27, 0.48);
+      background: rgba(28, 25, 23, 0.48);
       backdrop-filter: blur(3px);
       z-index: 60;
       opacity: 0;
@@ -1084,7 +1100,7 @@
     .progress-track {
       height: 6px;
       border-radius: 999px;
-      background: #E4E4E7;
+      background: #F1DFCE;
       margin-top: 8px;
       overflow: hidden;
     }
@@ -1200,7 +1216,7 @@
       bottom: 84px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #18181B;
+      background: #1C1917;
       color: #FFFFFF;
       padding: 11px 18px;
       border-radius: 12px;
@@ -1222,7 +1238,6 @@
       .nav-links {
         display: none;
       }
-      .hero-grid,
       .editorial-grid,
       .split-banner,
       .calc-box {
@@ -1239,7 +1254,7 @@
       }
     }
 
-    /* Mobile-First Ergonomic & Thumb-Friendly Standard (< 720px) */
+    /* Mobile-First Ergonomic & Unified Glass Hero Standard (< 720px) */
     @media (max-width: 720px) {
       body {
         padding-bottom: calc(70px + env(safe-area-inset-bottom));
@@ -1253,11 +1268,19 @@
       .header-inner {
         flex-wrap: wrap;
         height: auto;
-        padding: 12px 0;
+        padding: 10px 0;
         gap: 10px;
+      }
+      .brand {
+        flex: 1;
+        min-width: 0;
+      }
+      .brand-sub {
+        display: none;
       }
       .search-box {
         order: 3;
+        flex: 1 0 100%;
         max-width: 100%;
         width: 100%;
       }
@@ -1268,17 +1291,51 @@
       .icon-btn span.btn-label {
         display: none;
       }
-      .hero-shell {
-        padding-bottom: 44px;
+      /* Unified single-piece hero on mobile: crystal-clear pets on top half + frosted glass text card at bottom */
+      .hero-wrap {
+        padding: 12px 0 44px;
       }
-      .hero-grid {
-        padding: 18px 0 6px;
-        gap: 18px;
+      .hero-banner {
+        min-height: 560px;
+        padding: 14px;
+        align-items: flex-end;
+        border-radius: 20px;
+      }
+      .hero-bg {
+        transform: none;
+        object-position: 56% top;
+      }
+      .hero-glass {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 250px;
+        padding: 18px 16px;
+        border-radius: 18px;
+        background: rgba(255, 252, 248, 0.76);
+      }
+      .hero-title {
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+      .hero-desc {
+        font-size: 13px;
+        margin-bottom: 14px;
+        line-height: 1.65;
+      }
+      .hero-cta {
+        margin-bottom: 12px;
       }
       .hero-cta .btn {
         flex: 1;
-        min-height: 48px;
+        height: 44px;
+        padding: 0 12px;
+        font-size: 13px;
       }
+      .hero-trust {
+        gap: 10px;
+        font-size: 11px;
+      }
+
       .quick-strip-card {
         padding: 16px 14px;
         border-radius: 18px;
@@ -1295,7 +1352,7 @@
         display: none;
       }
       .quick-item {
-        min-width: 132px;
+        min-width: 130px;
         scroll-snap-align: start;
         flex-shrink: 0;
       }
@@ -1314,15 +1371,15 @@
         width: 100%;
         height: 180px;
       }
-      .split-orange,
-      .split-teal {
+      .split-orange-bright,
+      .split-orange-deep {
         padding: 24px 20px;
       }
-      .split-teal {
+      .split-orange-deep {
         flex-direction: column;
         align-items: flex-start;
       }
-      .split-teal img {
+      .split-orange-deep img {
         width: 100%;
         height: 170px;
       }
@@ -1392,9 +1449,9 @@
         background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
-        border-top: 1px solid var(--border-strong);
+        border-top: 1px solid var(--border);
         padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 -6px 24px rgba(234, 88, 12, 0.08);
       }
       .mbn-btn {
         display: flex;
@@ -1444,58 +1501,59 @@
     </div>
   </div>
 
-  <div class="hero-shell">
-    <header class="header">
-      <div class="container header-inner">
-        <a href="#" class="brand">
-          <div class="brand-logo" id="brandLogoBox">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/>
-              <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-title" id="shopNameEl">پت‌شاپ نارنجی</div>
-            <div class="brand-sub" id="shopTaglineEl">تغذیه تخصصی و لوازم سگ و گربه</div>
-          </div>
-        </a>
-
-        <nav class="nav-links" aria-label="منوی اصلی">
-          <a href="#catalog">فروشگاه</a>
-          <a href="#ration-calc">محاسبه‌گر جیره</a>
-          <a href="#promo-banners">تخفیف‌ها</a>
-        </nav>
-
-        <div class="search-box">
-          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo" id="brandLogoBox">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/>
+            <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
           </svg>
-          <input type="search" id="searchInput" placeholder="جستجوی غذای خشک، باکس، خاک گربه...">
         </div>
-
-        <div class="header-actions">
-          <button type="button" class="icon-btn" id="openWishBtn" title="علاقه‌مندی‌ها">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-            <span class="badge-count" id="wishCountEl">۰</span>
-          </button>
-          <button type="button" class="icon-btn primary" id="openCartBtn">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-            <span class="btn-label">سبد خرید</span>
-            <span class="badge-count" id="cartCountEl">۰</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Hero Banner -->
-    <section class="container">
-      <div class="hero-grid">
         <div>
+          <div class="brand-title" id="shopNameEl">پت‌شاپ نارنجی</div>
+          <div class="brand-sub" id="shopTaglineEl">تغذیه تخصصی و لوازم سگ و گربه</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="منوی اصلی">
+        <a href="#catalog">فروشگاه</a>
+        <a href="#ration-calc">محاسبه‌گر جیره</a>
+        <a href="#promo-banners">تخفیف‌ها</a>
+      </nav>
+
+      <div class="search-box">
+        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="search" id="searchInput" placeholder="جستجوی غذای خشک، باکس، خاک گربه...">
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openWishBtn" title="علاقه‌مندی‌ها">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="badge-count" id="wishCountEl">۰</span>
+        </button>
+        <button type="button" class="icon-btn primary" id="openCartBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="btn-label">سبد خرید</span>
+          <span class="badge-count" id="cartCountEl">۰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Unified Single-Piece Frosted Glass Hero -->
+  <section class="hero-wrap">
+    <div class="container">
+      <div class="hero-banner">
+        <img src="./images/hero-v2.webp" alt="سگ و گربه خانگی در فروشگاه تخصصی پت" class="hero-bg" width="1376" height="768" fetchpriority="high">
+        <div class="hero-glass">
           <h1 class="hero-title">تغذیه اصولی و لوازم باکیفیت برای <span class="highlight">پت خانگی</span> شما</h1>
           <p class="hero-desc">از غذای خشک اورجینال و مکمل‌های تقویتی تا باکس حمل و جای خواب؛ با ضمانت اصالت و ارسال اکسپرس در همان روز.</p>
           <div class="hero-cta">
             <a href="#catalog" class="btn btn-accent">مشاهده محصولات</a>
-            <a href="#ration-calc" class="btn btn-ghost-light">محاسبه‌گر جیره</a>
+            <a href="#ration-calc" class="btn btn-glass">محاسبه‌گر جیره</a>
           </div>
           <div class="hero-trust">
             <span>✓ ضمانت اصالت کالا</span>
@@ -1503,15 +1561,12 @@
             <span>✓ مشاوره دامپزشکی</span>
           </div>
         </div>
-        <div class="hero-visual">
-          <img src="./images/hero-v2.webp" alt="سگ و گربه خانگی در فروشگاه تخصصی پت" width="1376" height="768" fetchpriority="high">
-        </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <main>
-    <!-- 5-Item Featured Strip (100% Unique Photos) -->
+    <!-- 5-Item Featured Strip (All Fresh Gemini Studio Photos) -->
     <section class="quick-strip-wrap">
       <div class="container">
         <div class="quick-strip-card">
@@ -1521,27 +1576,27 @@
           </div>
           <div class="quick-grid" id="petGrid">
             <button type="button" class="quick-item active" data-pet="all">
-              <img src="./images/pet-toys.webp" alt="همه محصولات" width="168" height="168">
+              <img src="./images/pet-toys.webp" alt="همه محصولات" width="172" height="172">
               <div class="quick-item-title">همه حیوانات</div>
               <span class="quick-item-cta">نمایش همه</span>
             </button>
             <button type="button" class="quick-item" data-pet="dog">
-              <img src="./images/cat-dog.webp" alt="محصولات سگ" width="168" height="168">
+              <img src="./images/cat-dog.webp" alt="محصولات سگ" width="172" height="172">
               <div class="quick-item-title">سگ‌ها</div>
               <span class="quick-item-cta">غذا و قلاده</span>
             </button>
             <button type="button" class="quick-item" data-pet="cat">
-              <img src="./images/cat-cat.webp" alt="محصولات گربه" width="168" height="168">
+              <img src="./images/cat-cat.webp" alt="محصولات گربه" width="172" height="172">
               <div class="quick-item-title">گربه‌ها</div>
               <span class="quick-item-cta">غذا و خاک</span>
             </button>
             <button type="button" class="quick-item" data-pet="small">
-              <img src="./images/quick-rabbit.webp" alt="لوازم نگهداری و سفر" width="168" height="168">
+              <img src="./images/quick-rabbit.webp" alt="حیوانات کوچک و سفر" width="172" height="172">
               <div class="quick-item-title">حیوانات کوچک و سفر</div>
               <span class="quick-item-cta">باکس و مکمل</span>
             </button>
             <button type="button" class="quick-item" data-pet="all" data-cat-jump="supplement">
-              <img src="./images/cat-bird.webp" alt="پرندگان و مکمل‌های تقویتی" width="168" height="168">
+              <img src="./images/cat-bird.webp" alt="پرندگان و مکمل‌های تقویتی" width="172" height="172">
               <div class="quick-item-title">مکمل و ویتامین</div>
               <span class="quick-item-cta">مشاهده</span>
             </button>
@@ -1550,29 +1605,29 @@
       </div>
     </section>
 
-    <!-- Two Slim Contrast Strips (Unique Photos) -->
+    <!-- Two Slim Orange & White Contrast Strips -->
     <section class="section">
       <div class="container">
         <div class="slim-grid">
-          <div class="slim-banner teal">
+          <div class="slim-banner orange-deep">
             <div>
               <div class="slim-title">ارسال اکسپرس ۳ ساعته در تهران</div>
               <div class="slim-sub">بسته‌بندی ایمن و ارسال روزانه به تمام شهرستان‌ها</div>
             </div>
-            <img src="./images/slim-dog.webp" alt="ارسال سریع لوازم سگ" width="120" height="120">
+            <img src="./images/slim-dog.webp" alt="ارسال سریع لوازم سگ" width="128" height="128">
           </div>
           <div class="slim-banner light">
             <div>
               <div class="slim-title">ضمانت اصالت و بچ‌کد معتبر</div>
               <div class="slim-sub">تضمین تاریخ انقضا روی تمام برندهای رویال کنین و جوسرا</div>
             </div>
-            <img src="./images/slim-cat.webp" alt="ضمانت اصالت غذای گربه" width="120" height="120">
+            <img src="./images/slim-cat.webp" alt="ضمانت اصالت غذای گربه" width="128" height="128">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Two Asymmetric Editorial Promo Cards (Unique Photos) -->
+    <!-- Two Asymmetric Editorial Promo Cards -->
     <section class="section" id="promo-banners" style="padding-top: 0;">
       <div class="container">
         <div class="editorial-grid">
@@ -1583,7 +1638,7 @@
               <p style="font-size:13px; opacity:0.94; margin-bottom:16px;">وزن و سن پت خود را وارد کنید تا جیره دقیق روزانه را حساب کنیم.</p>
               <a href="#ration-calc" class="btn" style="background:#FFFFFF; color:var(--accent); height:40px; padding:0 18px;">محاسبه جیره روزانه</a>
             </div>
-            <img src="./images/promo-dog.webp" alt="سگ گلدن رتریور شاد" width="312" height="312">
+            <img src="./images/promo-dog.webp" alt="سگ شاد در حال بازی" width="392" height="284">
           </div>
           <div class="editorial-white">
             <div>
@@ -1592,7 +1647,7 @@
               <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">الیاف ضدحساسیت با روکش قابل شستشو و توالت مسقف بوگیر.</p>
               <button type="button" class="btn btn-outline" data-cat="gear" style="height:40px; padding:0 18px;">خرید لوازم نگهداری</button>
             </div>
-            <img src="./images/promo-cat-tree.webp" alt="گربه در حال استراحت روی درخت گربه" width="300" height="300">
+            <img src="./images/banner-cat.webp" alt="گربه روی جای خواب مدرن" width="380" height="284">
           </div>
         </div>
       </div>
@@ -1685,25 +1740,25 @@
       </div>
     </section>
 
-    <!-- Bottom Dual-Color Split Banner -->
+    <!-- Bottom Dual-Tone Orange Split Banner -->
     <section class="section">
       <div class="container">
         <div class="split-banner">
-          <div class="split-orange">
-            <div style="font-size:13px; font-weight:700; opacity:0.9;">پیشنهاد ویژه اولین خرید</div>
+          <div class="split-orange-bright">
+            <div style="font-size:13px; font-weight:700; opacity:0.92;">پیشنهاد ویژه اولین خرید</div>
             <div style="font-size:28px; font-weight:800; line-height:1.2;">۱۰٪ تخفیف با کد PET10</div>
             <p style="font-size:13.5px; opacity:0.92; margin-bottom:8px;">قابل استفاده در سبد خرید برای تمام محصولات غذایی و لوازم نگهداری + ارسال رایگان بالای ۲ میلیون تومان.</p>
             <div>
               <button type="button" class="btn" id="copyPromoBannerBtn" style="background:#FFFFFF; color:var(--accent); height:42px;">کپی کد تخفیف PET10</button>
             </div>
           </div>
-          <div class="split-teal">
+          <div class="split-orange-deep">
             <div>
-              <div style="font-size:13px; font-weight:700; color:#FDBA74; margin-bottom:6px;">آرامش و سرگرمی</div>
-              <h3 style="font-size:21px; font-weight:800; line-height:1.4; margin-bottom:10px;">مجموعه اسباب‌بازی فکری و لوازم بهداشتی</h3>
-              <button type="button" class="btn btn-accent" data-cat="toy" style="height:42px;">مشاهده اسباب‌بازی‌ها</button>
+              <div style="font-size:13px; font-weight:700; color:#FED7AA; margin-bottom:6px;">استراحت و سفر ایمن</div>
+              <h3 style="font-size:21px; font-weight:800; line-height:1.4; margin-bottom:12px;">جای خواب طبی و باکس‌های استاندارد پرواز</h3>
+              <button type="button" class="btn" data-cat="gear" style="background:#FFFFFF; color:var(--accent-deep); height:42px;">مشاهده باکس و جای خواب</button>
             </div>
-            <img src="./images/banner-cat.webp" alt="گربه روی جای خواب مدرن" width="312" height="312">
+            <img src="./images/pet-bed.webp" alt="جای خواب ارتوپدیک نارنجی" width="308" height="308">
           </div>
         </div>
       </div>
