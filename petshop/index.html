@@ -72,8 +72,8 @@
       --text: #18181B;
       --muted: #52525B;
       --subtle: #71717A;
-      --border: rgba(24, 24, 27, 0.08);
-      --border-strong: rgba(24, 24, 27, 0.14);
+      --border: #E8E2DA;
+      --border-strong: #D6CEC4;
       --accent: #EA580C;
       --accent-hover: #C2410C;
       --accent-soft: #FFEDD5;
@@ -159,24 +159,23 @@
       flex-shrink: 0;
     }
 
-    /* Integrated Hero Shell (Inspired by clean editorial split + teal/orange contrast) */
+    /* Integrated Hero Shell */
     .hero-shell {
       background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
       color: #FFFFFF;
       position: relative;
-      overflow: hidden;
-      padding-bottom: 56px;
+      padding-bottom: 58px;
     }
 
-    /* Header inside hero shell */
+    /* Sticky Header */
     .header {
       position: sticky;
       top: 0;
       z-index: 45;
-      background: rgba(21, 57, 54, 0.94);
+      background: rgba(21, 57, 54, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
     }
 
@@ -221,7 +220,7 @@
 
     .brand-sub {
       font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.74);
       line-height: 1.3;
     }
 
@@ -231,7 +230,7 @@
       gap: 22px;
       font-size: 13.5px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
     }
     .nav-links a:hover {
       color: #FDBA74;
@@ -239,7 +238,7 @@
 
     .search-box {
       flex: 1;
-      max-width: 320px;
+      max-width: 340px;
       position: relative;
     }
 
@@ -247,7 +246,7 @@
       width: 100%;
       height: 40px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.1);
       color: #FFFFFF;
       padding: 0 38px 0 14px;
@@ -256,10 +255,10 @@
       transition: background 0.2s, border-color 0.2s;
     }
     .search-box input::placeholder {
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(255, 255, 255, 0.68);
     }
     .search-box input:focus {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       border-color: #FDBA74;
     }
 
@@ -268,7 +267,7 @@
       right: 12px;
       top: 50%;
       transform: translateY(-50%);
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(255, 255, 255, 0.72);
       pointer-events: none;
     }
 
@@ -281,9 +280,9 @@
 
     .icon-btn {
       height: 40px;
-      padding: 0 12px;
+      padding: 0 13px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
       display: inline-flex;
@@ -295,7 +294,7 @@
       transition: all 0.2s ease;
     }
     .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
     }
     .icon-btn.primary {
       background: var(--accent);
@@ -333,9 +332,9 @@
     }
 
     .hero-title {
-      font-size: clamp(28px, 3.8vw, 46px);
+      font-size: clamp(27px, 3.6vw, 44px);
       font-weight: 800;
-      line-height: 1.28;
+      line-height: 1.3;
       letter-spacing: -0.02em;
       margin-bottom: 14px;
       color: #FFFFFF;
@@ -346,7 +345,7 @@
 
     .hero-desc {
       font-size: 15px;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
       max-width: 480px;
       margin-bottom: 24px;
       line-height: 1.8;
@@ -389,7 +388,7 @@
       color: #FFFFFF;
     }
     .btn-ghost-light:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .btn-outline {
@@ -407,13 +406,8 @@
       flex-wrap: wrap;
       gap: 18px;
       font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
       font-weight: 500;
-    }
-    .hero-trust span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .hero-visual {
@@ -421,7 +415,7 @@
       overflow: hidden;
       aspect-ratio: 16 / 10;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
     .hero-visual img {
       width: 100%;
@@ -429,7 +423,7 @@
       object-fit: cover;
     }
 
-    /* Overlapping 5-Item Featured Strip (like "Your plays" in reference) */
+    /* Overlapping 5-Item Featured Strip */
     .quick-strip-wrap {
       margin-top: -36px;
       position: relative;
@@ -511,10 +505,10 @@
 
     /* Sections */
     .section {
-      padding: 28px 0;
+      padding: 24px 0;
     }
 
-    /* Two Slim Contrast Strips (like reference middle slim banners) */
+    /* Two Slim Contrast Strips */
     .slim-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -533,15 +527,15 @@
     .slim-banner.teal {
       background: var(--teal);
       color: #FFFFFF;
-      border-color: transparent;
+      border-color: var(--teal);
     }
     .slim-banner.light {
       background: #FFFFFF;
       color: var(--text);
     }
     .slim-banner img {
-      width: 58px;
-      height: 58px;
+      width: 60px;
+      height: 60px;
       border-radius: 12px;
       object-fit: cover;
       flex-shrink: 0;
@@ -553,10 +547,10 @@
     }
     .slim-sub {
       font-size: 12.5px;
-      opacity: 0.8;
+      opacity: 0.82;
     }
 
-    /* Asymmetric Editorial Promo Row (Orange Card + White Card) */
+    /* Asymmetric Editorial Promo Row */
     .editorial-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -576,8 +570,8 @@
     }
 
     .editorial-orange img {
-      width: 155px;
-      height: 155px;
+      width: 156px;
+      height: 156px;
       border-radius: 16px;
       object-fit: cover;
       flex-shrink: 0;
@@ -596,8 +590,8 @@
     }
 
     .editorial-white img {
-      width: 140px;
-      height: 140px;
+      width: 150px;
+      height: 150px;
       border-radius: 16px;
       object-fit: cover;
       flex-shrink: 0;
@@ -609,7 +603,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
     .section-title {
@@ -838,44 +832,6 @@
       cursor: not-allowed;
     }
 
-    /* Bottom Dual-Color Split Banner (Orange + Teal, inspired by reference) */
-    .split-banner {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      box-shadow: var(--shadow-md);
-    }
-
-    .split-orange {
-      background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
-      color: #FFFFFF;
-      padding: 36px 34px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .split-teal {
-      background: var(--teal);
-      color: #FFFFFF;
-      padding: 36px 34px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .split-teal img {
-      width: 150px;
-      height: 150px;
-      border-radius: 18px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 2px solid rgba(255, 255, 255, 0.2);
-    }
-
     /* Ration Calculator */
     .calc-box {
       background: #FFFFFF;
@@ -916,6 +872,7 @@
       padding: 0 14px;
       font-size: 14px;
       outline: none;
+      width: 100%;
     }
     .field select:focus,
     .field input:focus {
@@ -925,7 +882,7 @@
 
     .calc-result {
       background: var(--surface-warm);
-      border: 1px solid rgba(234, 88, 12, 0.16);
+      border: 1px solid #FCD9BD;
       border-radius: var(--radius-md);
       padding: 24px;
     }
@@ -939,7 +896,7 @@
     .calc-rec {
       margin-top: 16px;
       padding-top: 16px;
-      border-top: 1px solid rgba(24, 24, 27, 0.08);
+      border-top: 1px solid #F3DFCD;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -950,6 +907,44 @@
       border-radius: 12px;
       object-fit: cover;
       flex-shrink: 0;
+    }
+
+    /* Bottom Dual-Color Split Banner */
+    .split-banner {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: var(--shadow-md);
+    }
+
+    .split-orange {
+      background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+      color: #FFFFFF;
+      padding: 34px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .split-teal {
+      background: var(--teal);
+      color: #FFFFFF;
+      padding: 34px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .split-teal img {
+      width: 156px;
+      height: 156px;
+      border-radius: 18px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.22);
     }
 
     /* Footer */
@@ -1247,7 +1242,7 @@
     /* Mobile-First Ergonomic & Thumb-Friendly Standard (< 720px) */
     @media (max-width: 720px) {
       body {
-        padding-bottom: calc(68px + env(safe-area-inset-bottom));
+        padding-bottom: calc(70px + env(safe-area-inset-bottom));
       }
       .container {
         padding: 0 16px;
@@ -1268,7 +1263,7 @@
       }
       .search-box input {
         height: 44px;
-        font-size: 16px; /* Prevents iOS auto-zoom */
+        font-size: 16px;
       }
       .icon-btn span.btn-label {
         display: none;
@@ -1277,8 +1272,8 @@
         padding-bottom: 44px;
       }
       .hero-grid {
-        padding: 20px 0 8px;
-        gap: 20px;
+        padding: 18px 0 6px;
+        gap: 18px;
       }
       .hero-cta .btn {
         flex: 1;
@@ -1288,7 +1283,6 @@
         padding: 16px 14px;
         border-radius: 18px;
       }
-      /* Smooth horizontal snap carousel on mobile for effortless thumb swipe */
       .quick-grid {
         display: flex;
         overflow-x: auto;
@@ -1318,7 +1312,7 @@
       .editorial-orange img,
       .editorial-white img {
         width: 100%;
-        height: 170px;
+        height: 180px;
       }
       .split-orange,
       .split-teal {
@@ -1330,7 +1324,7 @@
       }
       .split-teal img {
         width: 100%;
-        height: 160px;
+        height: 170px;
       }
       .product-grid {
         gap: 12px;
@@ -1362,7 +1356,6 @@
       .qv-grid {
         grid-template-columns: 1fr;
       }
-      /* Bottom-sheet ergonomics for mobile drawers & modals */
       .drawer {
         top: auto;
         left: 0;
@@ -1445,7 +1438,7 @@
     <div class="container topbar-inner">
       <div class="topbar-msg">
         <span class="topbar-dot"></span>
-        <span>ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان • تضمین اصالت و تاریخ انقضا</span>
+        <span>ارسال رایگان سفارش‌های بالای ۲ میلیون تومان • تضمین اصالت و تاریخ انقضا</span>
       </div>
       <div>پشتیبانی و مشاوره تغذیه همه‌روزه</div>
     </div>
@@ -1481,10 +1474,6 @@
         </div>
 
         <div class="header-actions">
-          <button type="button" class="icon-btn" id="openCustomizerBtn" title="شخصی‌سازی نام و لینک دمو">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            <span class="btn-label">شخصی‌سازی</span>
-          </button>
           <button type="button" class="icon-btn" id="openWishBtn" title="علاقه‌مندی‌ها">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
             <span class="badge-count" id="wishCountEl">۰</span>
@@ -1502,8 +1491,8 @@
     <section class="container">
       <div class="hero-grid">
         <div>
-          <h1 class="hero-title">تغذیه سالم برای <span class="highlight">همراهان وفادار</span> شما</h1>
-          <p class="hero-desc">مجموعه کامل غذای خشک اورجینال، مکمل‌های تقویتی، باکس حمل و لوازم بهداشتی سگ و گربه با ارسال اکسپرس در همان روز.</p>
+          <h1 class="hero-title">تغذیه اصولی و لوازم باکیفیت برای <span class="highlight">پت خانگی</span> شما</h1>
+          <p class="hero-desc">از غذای خشک اورجینال و مکمل‌های تقویتی تا باکس حمل و جای خواب؛ با ضمانت اصالت و ارسال اکسپرس در همان روز.</p>
           <div class="hero-cta">
             <a href="#catalog" class="btn btn-accent">مشاهده محصولات</a>
             <a href="#ration-calc" class="btn btn-ghost-light">محاسبه‌گر جیره</a>
@@ -1522,17 +1511,17 @@
   </div>
 
   <main>
-    <!-- 5-Item Featured Strip -->
+    <!-- 5-Item Featured Strip (100% Unique Photos) -->
     <section class="quick-strip-wrap">
       <div class="container">
         <div class="quick-strip-card">
           <div class="quick-strip-head">
-            <h2 class="quick-strip-title">دسترسی سریع به نیازهای پت</h2>
+            <h2 class="quick-strip-title">دسته‌بندی محصولات</h2>
             <a href="#catalog" style="font-size:13px; font-weight:700; color:var(--accent);">مشاهده همه ←</a>
           </div>
           <div class="quick-grid" id="petGrid">
             <button type="button" class="quick-item active" data-pet="all">
-              <img src="./images/hero.webp" alt="همه محصولات" width="168" height="168">
+              <img src="./images/pet-toys.webp" alt="همه محصولات" width="168" height="168">
               <div class="quick-item-title">همه حیوانات</div>
               <span class="quick-item-cta">نمایش همه</span>
             </button>
@@ -1546,22 +1535,22 @@
               <div class="quick-item-title">گربه‌ها</div>
               <span class="quick-item-cta">غذا و خاک</span>
             </button>
-            <button type="button" class="quick-item" data-pet="small" data-cat-jump="gear">
-              <img src="./images/carrier.webp" alt="باکس حمل و سفر" width="168" height="168">
-              <div class="quick-item-title">باکس و سفر</div>
-              <span class="quick-item-cta">مشاهده</span>
+            <button type="button" class="quick-item" data-pet="small">
+              <img src="./images/quick-rabbit.webp" alt="لوازم نگهداری و سفر" width="168" height="168">
+              <div class="quick-item-title">حیوانات کوچک و سفر</div>
+              <span class="quick-item-cta">باکس و مکمل</span>
             </button>
             <button type="button" class="quick-item" data-pet="all" data-cat-jump="supplement">
-              <img src="./images/cat-bird.webp" alt="مکمل و پرندگان" width="168" height="168">
-              <div class="quick-item-title">مکمل و تشویقی</div>
-              <span class="quick-item-cta">تخفیف‌دار</span>
+              <img src="./images/cat-bird.webp" alt="پرندگان و مکمل‌های تقویتی" width="168" height="168">
+              <div class="quick-item-title">مکمل و ویتامین</div>
+              <span class="quick-item-cta">مشاهده</span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Two Slim Contrast Strips -->
+    <!-- Two Slim Contrast Strips (Unique Photos) -->
     <section class="section">
       <div class="container">
         <div class="slim-grid">
@@ -1570,31 +1559,31 @@
               <div class="slim-title">ارسال اکسپرس ۳ ساعته در تهران</div>
               <div class="slim-sub">بسته‌بندی ایمن و ارسال روزانه به تمام شهرستان‌ها</div>
             </div>
-            <img src="./images/cat-dog.webp" alt="ارسال سریع لوازم سگ" width="116" height="116">
+            <img src="./images/slim-dog.webp" alt="ارسال سریع لوازم سگ" width="120" height="120">
           </div>
           <div class="slim-banner light">
             <div>
               <div class="slim-title">ضمانت اصالت و بچ‌کد معتبر</div>
               <div class="slim-sub">تضمین تاریخ انقضا روی تمام برندهای رویال کنین و جوسرا</div>
             </div>
-            <img src="./images/cat-cat.webp" alt="ضمانت اصالت غذای گربه" width="116" height="116">
+            <img src="./images/slim-cat.webp" alt="ضمانت اصالت غذای گربه" width="120" height="120">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Two Asymmetric Editorial Promo Cards -->
+    <!-- Two Asymmetric Editorial Promo Cards (Unique Photos) -->
     <section class="section" id="promo-banners" style="padding-top: 0;">
       <div class="container">
         <div class="editorial-grid">
           <div class="editorial-orange">
             <div>
-              <div style="font-size:12px; font-weight:700; opacity:0.9; margin-bottom:6px;">مشاوره هوشمند تغذیه</div>
+              <div style="font-size:12px; font-weight:700; opacity:0.92; margin-bottom:6px;">مشاوره هوشمند تغذیه</div>
               <h3 style="font-size:20px; font-weight:800; line-height:1.4; margin-bottom:10px;">نمی‌دانید روزی چند گرم غذا بدهید؟</h3>
-              <p style="font-size:13px; opacity:0.92; margin-bottom:16px;">وزن و سن پت خود را وارد کنید تا جیره دقیق روزانه را حساب کنیم.</p>
+              <p style="font-size:13px; opacity:0.94; margin-bottom:16px;">وزن و سن پت خود را وارد کنید تا جیره دقیق روزانه را حساب کنیم.</p>
               <a href="#ration-calc" class="btn" style="background:#FFFFFF; color:var(--accent); height:40px; padding:0 18px;">محاسبه جیره روزانه</a>
             </div>
-            <img src="./images/hero.webp" alt="سگ و گربه خانگی" width="310" height="310">
+            <img src="./images/promo-dog.webp" alt="سگ گلدن رتریور شاد" width="312" height="312">
           </div>
           <div class="editorial-white">
             <div>
@@ -1603,7 +1592,7 @@
               <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">الیاف ضدحساسیت با روکش قابل شستشو و توالت مسقف بوگیر.</p>
               <button type="button" class="btn btn-outline" data-cat="gear" style="height:40px; padding:0 18px;">خرید لوازم نگهداری</button>
             </div>
-            <img src="./images/pet-bed.webp" alt="جای خواب ارتوپدیک پت" width="280" height="280">
+            <img src="./images/promo-cat-tree.webp" alt="گربه در حال استراحت روی درخت گربه" width="300" height="300">
           </div>
         </div>
       </div>
@@ -1714,7 +1703,7 @@
               <h3 style="font-size:21px; font-weight:800; line-height:1.4; margin-bottom:10px;">مجموعه اسباب‌بازی فکری و لوازم بهداشتی</h3>
               <button type="button" class="btn btn-accent" data-cat="toy" style="height:42px;">مشاهده اسباب‌بازی‌ها</button>
             </div>
-            <img src="./images/banner-cat.webp" alt="گربه روی جای خواب مدرن" width="300" height="300">
+            <img src="./images/banner-cat.webp" alt="گربه روی جای خواب مدرن" width="312" height="312">
           </div>
         </div>
       </div>
@@ -1752,7 +1741,7 @@
     </div>
   </footer>
 
-  <!-- Sticky Mobile Bottom Navigation (Ergonomic Thumb Zone) -->
+  <!-- Sticky Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="ناوبری موبایل">
     <button type="button" class="mbn-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -1820,43 +1809,6 @@
     <div class="drawer-body" id="wishItemsList"></div>
   </aside>
 
-  <!-- Demo Customizer Drawer -->
-  <aside class="drawer" id="customizerDrawer" aria-label="شخصی‌سازی دمو">
-    <div class="drawer-head">
-      <div class="drawer-title">شخصی‌سازی لینک دمو برای مشتری</div>
-      <button type="button" class="close-btn" data-close-drawer="customizerDrawer" aria-label="بستن">✕</button>
-    </div>
-    <div class="drawer-body">
-      <div class="field">
-        <label for="custName">نام پت‌شاپ مشتری</label>
-        <input type="text" id="custName" placeholder="مثلاً: پت‌شاپ نارنجی">
-      </div>
-      <div class="field">
-        <label for="custTagline">شعار یا توضیح کوتاه</label>
-        <input type="text" id="custTagline" placeholder="مثلاً: تغذیه تخصصی و لوازم سگ و گربه">
-      </div>
-      <div class="field">
-        <label for="custInsta">آیدی اینستاگرام (بدون @)</label>
-        <input type="text" id="custInsta" placeholder="petshop_demo">
-      </div>
-      <div class="field">
-        <label for="custWhatsapp">شماره واتساپ (با کد 98)</label>
-        <input type="text" id="custWhatsapp" placeholder="989120000000">
-      </div>
-      <div class="field">
-        <label for="custLogo">لینک عکس لوگو (اختیاری)</label>
-        <input type="text" id="custLogo" placeholder="https://...">
-      </div>
-      <div class="field">
-        <label for="custColor">رنگ اصلی قالب</label>
-        <input type="color" id="custColor" value="#EA580C" style="width:100%; height:44px; border:1px solid var(--border-strong); border-radius:10px; padding:4px; background:#fff; cursor:pointer;">
-      </div>
-      <button type="button" class="btn btn-accent" id="applyCustBtn">اعمال تغییرات روی صفحه</button>
-      <button type="button" class="btn btn-outline" id="copyCustLinkBtn">کپی لینک اختصاصی با پیش‌نمایش</button>
-      <p style="font-size:12px; color:var(--subtle); line-height:1.7;">با کپی کردن لینک اختصاصی و ارسال در واتساپ یا تلگرام، نام پت‌شاپ مشتری به‌صورت خودکار در عنوان پیش‌نمایش چت نمایش داده می‌شود.</p>
-    </div>
-  </aside>
-
   <!-- Quick View Modal -->
   <div class="modal" id="qvModal" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -1869,33 +1821,7 @@
   <div class="modal" id="checkoutModal" role="dialog" aria-modal="true">
     <div class="modal-card" style="max-width:560px;">
       <button type="button" class="close-btn" id="closeCheckoutBtn" style="position:absolute; top:16px; left:16px;" aria-label="بستن">✕</button>
-      <div id="checkoutContent">
-        <h3 style="font-size:19px; font-weight:800; margin-bottom:6px;">تکمیل اطلاعات ارسال</h3>
-        <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">اطلاعات گیرنده را وارد کنید تا سفارش شما ثبت شود.</p>
-        <form id="checkoutForm" style="display:flex; flex-direction:column; gap:14px;">
-          <div class="field">
-            <label for="coName">نام و نام خانوادگی</label>
-            <input type="text" id="coName" required placeholder="مثلاً: سارا محمدی">
-          </div>
-          <div class="field">
-            <label for="coPhone">شماره موبایل</label>
-            <input type="tel" id="coPhone" required placeholder="09123456789">
-          </div>
-          <div class="field">
-            <label for="coAddress">شهر و آدرس کامل</label>
-            <input type="text" id="coAddress" required placeholder="تهران، سعادت‌آباد، خیابان...">
-          </div>
-          <div class="field">
-            <label for="coPay">روش پرداخت</label>
-            <select id="coPay">
-              <option value="shaparak">پرداخت آنلاین (درگاه بانکی شاپرک)</option>
-              <option value="snapp">پرداخت اقساطی اسنپ‌پی (۴ قسط)</option>
-              <option value="cod">پرداخت در محل (ویژه تهران)</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-accent" style="margin-top:6px;">ثبت و مشاهده رسید سفارش</button>
-        </form>
-      </div>
+      <div id="checkoutContent"></div>
     </div>
   </div>
 
@@ -2094,17 +2020,13 @@
         if (params.get('wa')) CFG.shop.whatsapp = params.get('wa');
         if (params.get('logo')) CFG.shop.logo = params.get('logo');
         if (params.get('color')) CFG.shop.accent = params.get('color');
-        renderBranding();
-      }
 
-      function renderBranding() {
         $('shopNameEl').textContent = CFG.shop.name;
         $('shopTaglineEl').textContent = CFG.shop.tagline;
         $('footerNameEl').textContent = CFG.shop.name;
         $('footerInstaLink').href = `https://instagram.com/${CFG.shop.instagram.replace('@', '')}`;
         $('footerInstaLink').textContent = `@${CFG.shop.instagram.replace('@', '')}`;
         $('footerWaLink').href = `https://wa.me/${CFG.shop.whatsapp}`;
-
         document.documentElement.style.setProperty('--accent', CFG.shop.accent);
         if (CFG.shop.logo) {
           $('brandLogoBox').innerHTML = `<img src="${CFG.shop.logo}" alt="${CFG.shop.name}">`;
@@ -2161,7 +2083,7 @@
           return `
             <article class="product-card">
               <div class="product-media" data-qv="${p.id}">
-                <img src="${p.image}" alt="${p.title}" loading="lazy" width="640" height="640">
+                <img src="${p.image}" alt="${p.title}" width="640" height="640">
                 ${!p.inStock ? `<span class="product-status out">ناموجود</span>` : p.discount ? `<span class="product-status">${toFa(p.discount)}٪ تخفیف</span>` : ''}
                 <button type="button" class="wish-btn ${wished ? 'active' : ''}" data-wish="${p.id}" aria-label="افزودن به علاقه‌مندی">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="${wished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
@@ -2187,7 +2109,10 @@
 
       function syncFilterUI() {
         document.querySelectorAll('#petGrid .quick-item').forEach((b) => {
-          b.classList.toggle('active', b.dataset.pet === state.pet && !b.dataset.catJump);
+          const match = b.dataset.catJump
+            ? (state.cat === b.dataset.catJump)
+            : (b.dataset.pet === state.pet && state.cat === 'all');
+          b.classList.toggle('active', match);
         });
         document.querySelectorAll('#catTabs .tab-btn').forEach((b) => {
           b.classList.toggle('active', b.dataset.cat === state.cat);
@@ -2283,14 +2208,6 @@
 
       function openDrawer(id) {
         if (id === 'wishDrawer') renderWishlist();
-        if (id === 'customizerDrawer') {
-          $('custName').value = CFG.shop.name;
-          $('custTagline').value = CFG.shop.tagline;
-          $('custInsta').value = CFG.shop.instagram;
-          $('custWhatsapp').value = CFG.shop.whatsapp;
-          $('custLogo').value = CFG.shop.logo;
-          $('custColor').value = CFG.shop.accent;
-        }
         $('scrim').classList.add('open');
         $(id).classList.add('open');
       }
@@ -2338,6 +2255,62 @@
         $('qvModal').classList.add('open');
       }
 
+      function renderCheckoutForm() {
+        $('checkoutContent').innerHTML = `
+          <h3 style="font-size:19px; font-weight:800; margin-bottom:6px;">تکمیل اطلاعات ارسال</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">اطلاعات گیرنده را وارد کنید تا سفارش شما ثبت شود.</p>
+          <form id="checkoutForm" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="field">
+              <label for="coName">نام و نام خانوادگی</label>
+              <input type="text" id="coName" required placeholder="مثلاً: سارا محمدی">
+            </div>
+            <div class="field">
+              <label for="coPhone">شماره موبایل</label>
+              <input type="tel" id="coPhone" required placeholder="09123456789">
+            </div>
+            <div class="field">
+              <label for="coAddress">شهر و آدرس کامل</label>
+              <input type="text" id="coAddress" required placeholder="تهران، سعادت‌آباد، خیابان...">
+            </div>
+            <div class="field">
+              <label for="coPay">روش پرداخت</label>
+              <select id="coPay">
+                <option value="shaparak">پرداخت آنلاین (درگاه بانکی شاپرک)</option>
+                <option value="snapp">پرداخت اقساطی اسنپ‌پی (۴ قسط)</option>
+                <option value="cod">پرداخت در محل (ویژه تهران)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-accent" style="margin-top:6px;">ثبت و مشاهده رسید سفارش</button>
+          </form>
+        `;
+
+        $('checkoutForm').onsubmit = (e) => {
+          e.preventDefault();
+          const name = $('coName').value.trim();
+          const orderId = 'PT-' + Math.floor(10000 + Math.random() * 90000);
+          const total = $('cartTotalEl').textContent;
+          const summary = state.cart.map((i) => `${i.title} (${i.variant}) × ${i.qty}`).join(' | ');
+          const waText = encodeURIComponent(`سلام، سفارش جدید ${orderId} به نام ${name}\nاقلام: ${summary}\nمبلغ: ${total}`);
+
+          $('checkoutContent').innerHTML = `
+            <div style="text-align:center; padding:12px 0;">
+              <div style="width:56px; height:56px; border-radius:50%; background:#DCFCE7; color:#15803D; display:grid; place-items:center; margin:0 auto 14px; font-size:24px; font-weight:800;">✓</div>
+              <h3 style="font-size:20px; font-weight:800; margin-bottom:6px;">سفارش شما با موفقیت ثبت شد</h3>
+              <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">کد پیگیری: <strong>${orderId}</strong> • مبلغ: <strong>${total}</strong></p>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <a href="https://wa.me/${CFG.shop.whatsapp}?text=${waText}" target="_blank" rel="noopener" class="btn btn-accent">ارسال جزئیات سفارش به واتساپ فروشگاه</a>
+                <button type="button" class="btn btn-outline" id="doneOrderBtn">بستن و بازگشت به فروشگاه</button>
+              </div>
+            </div>
+          `;
+          state.cart = [];
+          state.promoApplied = false;
+          saveState();
+          renderCart();
+          $('doneOrderBtn').onclick = closeAll;
+        };
+      }
+
       function updateCalculator() {
         const pet = $('calcPet').value;
         const age = $('calcAge').value;
@@ -2380,6 +2353,7 @@
 
         const catBtn = e.target.closest('[data-cat]');
         if (catBtn) {
+          state.pet = 'all';
           state.cat = catBtn.dataset.cat;
           syncFilterUI();
           renderProducts();
@@ -2448,7 +2422,6 @@
       $('mbnCartBtn').onclick = () => openDrawer('cartDrawer');
       $('openWishBtn').onclick = () => openDrawer('wishDrawer');
       $('footerWishLink').onclick = (e) => { e.preventDefault(); openDrawer('wishDrawer'); };
-      $('openCustomizerBtn').onclick = () => openDrawer('customizerDrawer');
       $('scrim').onclick = closeAll;
       $('closeQvBtn').onclick = closeAll;
       $('closeCheckoutBtn').onclick = closeAll;
@@ -2471,56 +2444,9 @@
 
       $('openCheckoutBtn').onclick = () => {
         closeAll();
+        renderCheckoutForm();
         $('scrim').classList.add('open');
         $('checkoutModal').classList.add('open');
-      };
-
-      $('checkoutForm').onsubmit = (e) => {
-        e.preventDefault();
-        const name = $('coName').value.trim();
-        const orderId = 'PT-' + Math.floor(10000 + Math.random() * 90000);
-        const total = $('cartTotalEl').textContent;
-        const summary = state.cart.map((i) => `${i.title} (${i.variant}) × ${i.qty}`).join(' | ');
-        const waText = encodeURIComponent(`سلام، سفارش جدید ${orderId} به نام ${name}\nاقلام: ${summary}\nمبلغ: ${total}`);
-
-        $('checkoutContent').innerHTML = `
-          <div style="text-align:center; padding:12px 0;">
-            <div style="width:56px; height:56px; border-radius:50%; background:#DCFCE7; color:#15803D; display:grid; place-items:center; margin:0 auto 14px; font-size:24px; font-weight:800;">✓</div>
-            <h3 style="font-size:20px; font-weight:800; margin-bottom:6px;">سفارش شما با موفقیت ثبت شد</h3>
-            <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">کد پیگیری: <strong>${orderId}</strong> • مبلغ: <strong>${total}</strong></p>
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <a href="https://wa.me/${CFG.shop.whatsapp}?text=${waText}" target="_blank" rel="noopener" class="btn btn-accent">ارسال جزئیات سفارش به واتساپ فروشگاه</a>
-              <button type="button" class="btn btn-outline" id="doneOrderBtn">بستن و بازگشت به فروشگاه</button>
-            </div>
-          </div>
-        `;
-        state.cart = [];
-        state.promoApplied = false;
-        saveState();
-        renderCart();
-        $('doneOrderBtn').onclick = closeAll;
-      };
-
-      $('applyCustBtn').onclick = () => {
-        CFG.shop.name = $('custName').value.trim() || CFG.shop.name;
-        CFG.shop.tagline = $('custTagline').value.trim() || CFG.shop.tagline;
-        CFG.shop.instagram = $('custInsta').value.trim() || CFG.shop.instagram;
-        CFG.shop.whatsapp = $('custWhatsapp').value.trim() || CFG.shop.whatsapp;
-        CFG.shop.logo = $('custLogo').value.trim();
-        CFG.shop.accent = $('custColor').value || CFG.shop.accent;
-        renderBranding();
-        showToast('تغییرات روی دمو اعمال شد');
-      };
-
-      $('copyCustLinkBtn').onclick = () => {
-        const url = new URL('https://scailstudio.ir/petshop/');
-        if ($('custName').value.trim()) url.searchParams.set('for', $('custName').value.trim());
-        if ($('custTagline').value.trim()) url.searchParams.set('tagline', $('custTagline').value.trim());
-        if ($('custInsta').value.trim()) url.searchParams.set('insta', $('custInsta').value.trim());
-        if ($('custWhatsapp').value.trim()) url.searchParams.set('wa', $('custWhatsapp').value.trim());
-        if ($('custColor').value && $('custColor').value !== '#EA580C') url.searchParams.set('color', $('custColor').value);
-        navigator.clipboard?.writeText(url.toString());
-        showToast('لینک اختصاصی مشتری کپی شد');
       };
 
       ['calcPet', 'calcAge', 'calcWeight', 'calcActivity'].forEach((id) => {
