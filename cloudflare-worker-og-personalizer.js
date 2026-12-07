@@ -26,7 +26,7 @@ export default {
     // Check if request is from a social preview crawler
     const isSocialCrawler = SOCIAL_USER_AGENTS.some(bot => userAgent.includes(bot));
     
-    const clientParam = url.searchParams.get('for') || url.searchParams.get('client') || url.searchParams.get('brand');
+    const clientParam = url.searchParams.get('shop') || url.searchParams.get('for') || url.searchParams.get('client') || url.searchParams.get('brand');
     
     // Fetch origin response from GitHub Pages
     const response = await fetch(request);

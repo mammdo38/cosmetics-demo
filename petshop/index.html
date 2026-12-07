@@ -2092,7 +2092,7 @@
 
       function applyUrlParams() {
         const params = new URLSearchParams(window.location.search);
-        const client = params.get('for') || params.get('client') || params.get('brand');
+        const client = params.get('shop') || params.get('for') || params.get('client') || params.get('brand');
         if (client) {
           CFG.shop.name = decodeURIComponent(client).replace(/[_+]/g, ' ');
           document.title = `${CFG.shop.name} | فروشگاه آنلاین لوازم و غذای حیوانات خانگی`;
