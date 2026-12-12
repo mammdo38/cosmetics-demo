@@ -20,7 +20,7 @@
 
   <link rel="preload" href="fonts/Estedad-FD-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=5">
 
   <script type="application/ld+json">
   {
@@ -110,7 +110,30 @@
 
         <div class="nav-actions">
           <a href="tel:+982188694312" class="nav-phone" dir="ltr">۰۲۱-۸۸۶۹۴۳۱۲</a>
-          <a href="#booking" class="btn btn-outline-light">رزرو نوبت</a>
+          <a href="#booking" class="btn btn-outline-light nav-book-btn">رزرو نوبت</a>
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="7" x2="21" y2="7"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="17" x2="21" y2="17"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="container">
+          <ul class="mobile-drawer-links">
+            <li><a href="#services">خدمات درمانی</a></li>
+            <li><a href="#difference">روند درمان</a></li>
+            <li><a href="#team">تیم پزشکی</a></li>
+            <li><a href="#location">آدرس و نقشه</a></li>
+            <li><a href="#faq">سوالات متداول</a></li>
+          </ul>
+          <div class="mobile-drawer-actions">
+            <a href="#booking" class="btn btn-white">رزرو نوبت با تقویم</a>
+            <a href="tel:+982188694312" class="btn btn-outline-light" dir="ltr">۰۲۱-۸۸۶۹۴۳۱۲</a>
+          </div>
         </div>
       </div>
     </header>
@@ -524,22 +547,61 @@
     </div>
   </section>
 
-  <!-- Booking CTA Card -->
+  <!-- Booking CTA Card with Interactive Jalali Calendar -->
   <section class="booking-section" id="booking">
     <div class="container">
+      <div class="booking-head">
+        <div class="eyebrow">رزرو آنلاین نوبت</div>
+        <h2>تاریخ و ساعت دلخواه خود را انتخاب کنید</h2>
+        <p>روز مورد نظرتان را روی تقویم شمسی انتخاب کنید، یکی از ساعت‌های خالی را بردارید و درخواست نوبت را ثبت کنید تا پذیرش کلینیک سپهر نهایی کند.</p>
+      </div>
+
       <div class="booking-card">
-        <div class="booking-copy">
-          <div class="eyebrow">رزرو آنلاین نوبت</div>
-          <h2>آماده شروع درمان با خیال راحت هستید؟</h2>
-          <p>
-            فرم روبه‌رو را تکمیل کنید یا مستقیماً با پذیرش کلینیک در سعادت‌آباد تماس بگیرید تا نزدیک‌ترین زمان خالی را برایتان هماهنگ کنیم.
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-            <a href="tel:+982188694312" class="btn btn-white">تماس مستقیم: ۰۲۱-۸۸۶۹۴۳۱۲</a>
+        <!-- Calendar & Time Slots -->
+        <div class="calendar-panel">
+          <div class="cal-header">
+            <div class="cal-title" id="cal-month-label" aria-live="polite">آذر ۱۴۰۵</div>
+            <div class="cal-nav">
+              <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="ماه قبل">‹</button>
+              <button type="button" class="cal-nav-btn" id="cal-next" aria-label="ماه بعد">›</button>
+            </div>
+          </div>
+
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>ش</span>
+            <span>ی</span>
+            <span>د</span>
+            <span>س</span>
+            <span>چ</span>
+            <span>پ</span>
+            <span>ج</span>
+          </div>
+
+          <div class="cal-grid" id="cal-grid" role="grid" aria-label="تقویم شمسی انتخاب تاریخ نوبت"></div>
+
+          <div class="slots-section">
+            <div class="slots-head">
+              <span class="slots-label">ساعت‌های خالی</span>
+              <span class="slots-date" id="selected-date-label">در حال بارگذاری...</span>
+            </div>
+            <div class="slots-grid" id="slots-grid" role="radiogroup" aria-label="انتخاب ساعت نوبت"></div>
           </div>
         </div>
 
+        <!-- Patient Details & Summary Form -->
         <form class="booking-form" id="booking-form">
+          <div class="booking-summary-box" id="booking-summary">
+            <div class="summary-title">خلاصه نوبت انتخابی</div>
+            <div class="summary-line">
+              <span>تاریخ:</span>
+              <strong id="summary-date">انتخاب نشده</strong>
+            </div>
+            <div class="summary-line">
+              <span>ساعت:</span>
+              <strong id="summary-time">انتخاب نشده</strong>
+            </div>
+          </div>
+
           <div class="form-row">
             <div class="field">
               <label for="booking-name">نام و نام خانوادگی</label>
@@ -550,28 +612,27 @@
               <input id="booking-phone" type="tel" placeholder="0912 345 6789" required>
             </div>
           </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="booking-service">خدمت مورد نظر</label>
-              <select id="booking-service">
-                <option value="مشاوره و معاینه اولیه">مشاوره و معاینه اولیه</option>
-                <option value="بلیچینگ و سفیدکردن دندان">بلیچینگ و سفیدکردن دندان</option>
-                <option value="ایمپلنت دیجیتال">ایمپلنت دیجیتال</option>
-                <option value="لمینت سرامیکی و کامپوزیت">لمینت سرامیکی و کامپوزیت</option>
-                <option value="ترمیم همرنگ و عصب‌کشی">ترمیم همرنگ و عصب‌کشی</option>
-                <option value="جرم‌گیری و بروساژ">جرم‌گیری و بروساژ</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="booking-time">زمان ترجیحی</label>
-              <select id="booking-time">
-                <option value="صبح (۹ تا ۱۳)">نوبت صبح (۹ تا ۱۳)</option>
-                <option value="عصر (۱۵ تا ۲۱)">نوبت عصر (۱۵ تا ۲۱)</option>
-                <option value="اورژانسی امروز">نوبت فوری و اورژانسی</option>
-              </select>
-            </div>
+
+          <div class="field">
+            <label for="booking-service">خدمت مورد نظر</label>
+            <select id="booking-service">
+              <option value="مشاوره و معاینه اولیه">مشاوره و معاینه اولیه</option>
+              <option value="بلیچینگ و سفیدکردن دندان">بلیچینگ و سفیدکردن دندان</option>
+              <option value="ایمپلنت دیجیتال">ایمپلنت دیجیتال</option>
+              <option value="لمینت سرامیکی و کامپوزیت">لمینت سرامیکی و کامپوزیت</option>
+              <option value="ترمیم همرنگ و عصب‌کشی">ترمیم همرنگ و عصب‌کشی</option>
+              <option value="جرم‌گیری و بروساژ">جرم‌گیری و بروساژ</option>
+            </select>
           </div>
-          <button type="submit" class="btn btn-white" style="width: 100%; margin-top: 4px;">ثبت درخواست نوبت</button>
+
+          <div class="field">
+            <label for="booking-note">توضیح کوتاه (اختیاری)</label>
+            <input id="booking-note" type="text" placeholder="مثلاً: درد دندان آسیا یا درخواست نوبت عصر">
+          </div>
+
+          <button type="submit" class="btn btn-white" style="width: 100%; margin-top: 4px;">تایید و ثبت نوبت</button>
+          <a href="tel:+982188694312" class="booking-call-hint">نوبت فوری یا اورژانسی؟ تماس با پذیرش: <bdi dir="ltr">۰۲۱-۸۸۶۹۴۳۱۲</bdi></a>
+
           <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -628,6 +689,12 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <div class="mobile-sticky-bar" aria-label="اقدامات سریع">
+    <a href="#booking" class="btn btn-white">رزرو نوبت با تقویم</a>
+    <a href="tel:+982188694312" class="btn btn-outline-light">تماس فوری</a>
+  </div>
+
+  <script src="app.js?v=5"></script>
 </body>
 </html>
