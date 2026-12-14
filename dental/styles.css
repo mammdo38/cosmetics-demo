@@ -165,7 +165,7 @@ h1, h2, h3, .brand, .stat-value {
 .hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url("assets/hero.jpg");
+  background-image: url("assets/hero.webp");
   background-size: cover;
   background-position: left center;
   z-index: 0;
