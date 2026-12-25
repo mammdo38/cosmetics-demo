@@ -37,3 +37,10 @@
 - [راهنمای گرفتن اینماد و درگاه پرداخت بدون جواز کسب](https://scailstudio.ir/blog/enamad-and-payment-gateway-guide.html): مراحل واقعی اخذ اینماد و اتصال به شاپرک.
 - [مقایسه‌ی اسنپ‌پی و فروشگاه‌سازهای ایرانی](https://scailstudio.ir/blog/snapppay-and-site-builders-comparison.html): بررسی خرید اقساطی و انتخاب بستر مناسب.
 - [برندینگ و طراحی لوکس در فروشگاه‌های اینترنتی](https://scailstudio.ir/blog/luxury-ecommerce-branding.html): اصول اعتمادسازی بصری و افزایش نرخ تبدیل.
+- [هزینه‌های پنهان سایت فروشگاهی وردپرسی در سال اول (۱۴۰۵)](https://scailstudio.ir/blog/wordpress-hidden-costs-1405.html): بررسی هزینه‌ی واقعی هاست ووکامرس، افزونه‌ها و نگهداری.
+- [کی باید از اینستاگرام به سایت فروشگاهی مهاجرت کرد؟](https://scailstudio.ir/blog/when-to-move-from-instagram-to-website.html): ۷ نشانه‌ی عملی برای راه‌اندازی ویترین مستقل کنار پیج.
+- [مقایسه‌ی زرین‌پال، زیبال و درگاه مستقیم بانکی](https://scailstudio.ir/blog/zarinpal-zibal-direct-gateway-comparison.html): راهنمای انتخاب پرداخت‌یار یا شاپرک مستقیم بر اساس حجم فروش.
+
+## ابزارهای رایگان
+
+- [ماشین‌حساب هزینه‌ی واقعی سایت فروشگاهی (۱۴۰۵)](https://scailstudio.ir/tools/ecommerce-cost-calculator/): ابزار رایگان برآورد پلن مناسب و مقایسه‌ی هزینه‌ی سال اول.
